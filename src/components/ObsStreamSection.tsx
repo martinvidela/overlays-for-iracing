@@ -62,7 +62,7 @@ export function ObsStreamSection() {
             </p>
 
             {/* Local Server Endpoint Pill */}
-            <div className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#151516] px-3 py-2">
+            <div className="mt-5 inline-flex max-w-full flex-wrap items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#151516] px-3 py-2">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[#268bfc]"

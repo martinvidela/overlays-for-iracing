@@ -6,6 +6,7 @@ import {
   LATEST_RELEASE_URL,
   WINDOWS_DOWNLOAD_URL,
 } from '../hooks/useLatestRelease'
+import { HalfsecLogo } from './HalfsecLogo'
 
 interface NavbarProps {
   version: string
@@ -45,18 +46,10 @@ export function Navbar({ version }: NavbarProps) {
         <div className="flex items-center gap-2.5 lg:justify-self-start">
           <a
             href="#"
-            className="flex items-center gap-2.5 rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
+            aria-label="Halfsec — Inicio"
+            className="flex items-center rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
           >
-            <img
-              src="/images/logo/icon.svg"
-              alt="Overlays for iRacing"
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0"
-            />
-            <span className="text-[15px] font-semibold tracking-[-0.015em] text-white">
-              Overlays for iRacing
-            </span>
+            <HalfsecLogo className="text-[21px]" />
           </a>
 
           <a

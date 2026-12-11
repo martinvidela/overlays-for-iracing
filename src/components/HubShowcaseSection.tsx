@@ -358,7 +358,7 @@ export function HubShowcaseSection() {
                 <p className="text-[12px] font-medium tracking-[0.04em] text-[#9a9ab0] uppercase">
                   3 estilos visuales incluidos
                 </p>
-                <div className="mt-3 grid grid-cols-3 gap-2">
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {VISUAL_STYLES.map((style) => (
                     <div
                       key={style.name}

@@ -288,7 +288,7 @@ export function OverlaysShowcase() {
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
-                          : { type: 'spring', stiffness: 460, damping: 36 }
+                          : { duration: 0.2, ease: EASE_OUT }
                       }
                       className="absolute inset-0 rounded-[4px] border border-white/[0.1] bg-[#151516] shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
                       aria-hidden="true"
@@ -340,7 +340,7 @@ export function OverlaysShowcase() {
                     {item.imageSrc ? (
                       <img
                         src={item.imageSrc}
-                        alt={`Overlay ${item.name} de Overlays for iRacing`}
+                        alt={`Overlay ${item.name} de Halfsec`}
                         width={item.width}
                         height={item.height}
                         loading="lazy"
