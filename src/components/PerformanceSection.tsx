@@ -1,0 +1,232 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { Cpu, Feather, Gauge, PowerOff } from 'lucide-react'
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
+const CORE_INDICES = Array.from({ length: 16 }, (_, i) => i)
+
+export function PerformanceSection() {
+  const shouldReduceMotion = useReducedMotion()
+
+  const cardMotion = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: { duration: 0.45, delay, ease: EASE_OUT },
+        }
+
+  return (
+    <section
+      id="rendimiento"
+      aria-labelledby="performance-heading"
+      className="scroll-mt-20 border-t border-white/[0.08] py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Section Header */}
+        <div className="max-w-2xl">
+          <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
+            Ingeniería y rendimiento
+          </p>
+          <h2
+            id="performance-heading"
+            className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-[36px]"
+          >
+            Diseñada para no tocar tus FPS
+          </h2>
+          <p className="mt-2.5 text-[15px] leading-[1.6] text-[#9a9ab0] sm:text-[16px]">
+            Ejecución nativa en Windows pensada para carreras largas, grillas llenas y
+            simuladores exigentes con VR o triples.
+          </p>
+        </div>
+
+        {/* Bento Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
+          {/* Card 1 (Main Large): Medido en carrera real */}
+          <motion.article
+            {...cardMotion(0)}
+            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 md:col-span-2 lg:col-span-7"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
+                  <Cpu className="h-4 w-4 text-[#4aa3ff]" />
+                  Medido en carrera real
+                </span>
+                <span className="rounded border border-white/[0.08] bg-[#151516] px-2.5 py-0.5 font-mono text-[11px] text-[#9a9ab0]">
+                  60 autos · 14 overlays
+                </span>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white tabular-nums sm:text-5xl">
+                  9%
+                </span>
+                <span className="text-[15px] font-medium text-[#9a9ab0] sm:text-[16px]">
+                  de un solo núcleo{' '}
+                  <strong className="font-semibold text-white">
+                    (&lt; 1% en un CPU de 16 núcleos)
+                  </strong>
+                </span>
+              </div>
+
+              <p className="mt-3 max-w-xl text-[14.5px] leading-[1.6] text-[#9a9ab0]">
+                Medición real en pista con grilla completa de{' '}
+                <span className="font-medium text-white">60 autos en pista</span> y{' '}
+                <span className="font-medium text-white">14 overlays prendidos</span>{' '}
+                en simultáneo.
+              </p>
+            </div>
+
+            {/* Technical 16-Core Load Schematic */}
+            <div className="mt-6 rounded-lg border border-white/[0.08] bg-[#0d0d0e] p-4">
+              <div className="flex items-center justify-between text-[11.5px] text-[#9a9ab0]">
+                <span className="font-mono">Distribución en CPU de 16 núcleos</span>
+                <span className="font-mono text-white tabular-nums">
+                  Total &lt; 1% CPU
+                </span>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="mt-3 grid grid-cols-8 gap-1.5 sm:grid-cols-16"
+              >
+                {CORE_INDICES.map((core) => {
+                  const isActiveCore = core === 0
+                  return (
+                    <div key={core} className="flex flex-col items-center gap-1">
+                      <div className="relative flex h-11 w-full items-end overflow-hidden rounded-[3px] border border-white/[0.07] bg-[#151516] p-0.5">
+                        <div
+                          className={`w-full rounded-[2px] ${
+                            isActiveCore
+                              ? 'h-[14%] bg-gradient-to-t from-[#1c62c9] to-[#4aa3ff]'
+                              : 'h-[2px] bg-white/[0.06]'
+                          }`}
+                        />
+                      </div>
+                      <span
+                        className={`font-mono text-[9.5px] tabular-nums ${
+                          isActiveCore ? 'text-[#4aa3ff]' : 'text-[#9a9ab0]/50'
+                        }`}
+                      >
+                        {isActiveCore ? '9%' : '0%'}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </motion.article>
+
+          {/* Card 2: 1 ms por cuadro */}
+          <motion.article
+            {...cardMotion(0.06)}
+            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-5"
+          >
+            <div>
+              <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
+                <Gauge className="h-4 w-4 text-[#4aa3ff]" />
+                Telemetría a 60 Hz
+              </span>
+
+              <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white tabular-nums sm:text-[34px]">
+                1 ms <span className="text-xl font-semibold text-[#9a9ab0]">por cuadro</span>
+              </h3>
+
+              <p className="mt-3 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
+                Lectura directa de la memoria compartida de iRacing a 60 Hz, sin
+                intermediarios de red ni latencia perceptible en pantalla.
+              </p>
+            </div>
+
+            {/* Frame Budget Technical Meter */}
+            <div className="mt-6 rounded-lg border border-white/[0.08] bg-[#0d0d0e] p-4">
+              <div className="flex items-center justify-between font-mono text-[11.5px]">
+                <span className="text-white">Cálculo: 1.0 ms</span>
+                <span className="text-[#9a9ab0]">Ventana 60 Hz: 16.67 ms</span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full border border-white/[0.07] bg-[#151516]"
+              >
+                <div className="w-[6%] rounded-full bg-gradient-to-r from-[#268bfc] to-[#4aa3ff]" />
+              </div>
+              <p className="mt-2 font-mono text-[11px] text-[#9a9ab0]">
+                94% del presupuesto por cuadro queda libre
+              </p>
+            </div>
+          </motion.article>
+
+          {/* Card 3: Cero consumo en reposo */}
+          <motion.article
+            {...cardMotion(0.12)}
+            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
+          >
+            <div>
+              <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
+                <PowerOff className="h-4 w-4 text-[#4aa3ff]" />
+                Eficiencia estricta
+              </span>
+              <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-[22px]">
+                Cero consumo en reposo
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
+                Si un overlay está apagado, no consume nada. Si minimizás el Hub, no
+                hace trabajo de fondo.
+              </p>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="flex items-center justify-between rounded-md border border-white/[0.07] bg-[#151516] px-3 py-2 font-mono text-[11.5px]">
+                <span className="text-[#9a9ab0]">Overlay apagado</span>
+                <span className="text-white">0% CPU</span>
+              </div>
+              <div className="flex items-center justify-between rounded-md border border-white/[0.07] bg-[#151516] px-3 py-2 font-mono text-[11.5px]">
+                <span className="text-[#9a9ab0]">Hub minimizado</span>
+                <span className="text-white">0 ciclos</span>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* Card 4: Liviana y sin fricción */}
+          <motion.article
+            {...cardMotion(0.18)}
+            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
+          >
+            <div>
+              <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
+                <Feather className="h-4 w-4 text-[#4aa3ff]" />
+                Instalación limpia
+              </span>
+              <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-[22px]">
+                Liviana y sin fricción
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
+                Descarga de 160 MB (375 MB instalada). Windows 10 y 11, sin permisos
+                de administrador y sin peleas con el antivirus.
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[
+                '160 MB descarga',
+                '375 MB instalada',
+                'Windows 10 / 11',
+                'Sin permisos Admin',
+              ].map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-md border border-white/[0.07] bg-[#151516] px-2.5 py-1.5 font-mono text-[11.5px] text-[#9a9ab0]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </motion.article>
+        </div>
+      </div>
+    </section>
+  )
+}
