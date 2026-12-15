@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useLanguage } from '../i18n'
 
 type SignalStateId = 'verde' | 'amarillo' | 'ambar-rojo' | 'azul' | 'violeta'
 
@@ -20,100 +21,6 @@ interface SignalState {
   watchHint: string
 }
 
-const SIGNAL_STATES: readonly SignalState[] = [
-  {
-    id: 'verde',
-    colorLabel: 'Verde',
-    meaningTitle: 'Ritmo y nafta OK',
-    description: 'Bajaste tu vuelta o llegás cómodo al final.',
-    dots: ['#1adb63'],
-    overlays: [
-      {
-        src: '/images/overlays/delta@2x.png',
-        name: 'Delta',
-        width: 677,
-        height: 172,
-      },
-    ],
-    watchHint:
-      'Mirá el -0.31 y la barra verde en Delta: confirmás en una décima de segundo que venís bajando tu mejor vuelta y que el ritmo es sólido.',
-  },
-  {
-    id: 'amarillo',
-    colorLabel: 'Amarillo',
-    meaningTitle: 'Alerta en pista',
-    description: 'Bandera amarilla en sector o activación de ABS.',
-    dots: ['#ffd23f'],
-    overlays: [
-      {
-        src: '/images/overlays/flags@2x.png',
-        name: 'Flags',
-        width: 265,
-        height: 180,
-      },
-    ],
-    watchHint:
-      'Flags aísla la bandera amarilla junto al sector exacto (S2) para que levantes o prepares la trazada sin leer texto de más.',
-  },
-  {
-    id: 'ambar-rojo',
-    colorLabel: 'Ámbar / Rojo',
-    meaningTitle: 'Acción inmediata',
-    description: 'Ventana de boxes, falta nafta o PIT NOW.',
-    dots: ['#f2a93b', '#fd3a53'],
-    overlays: [
-      {
-        src: '/images/overlays/pit@2x.png',
-        name: 'Pit',
-        width: 497,
-        height: 250,
-      },
-      {
-        src: '/images/overlays/fuel@2x.png',
-        name: 'Fuel',
-        width: 577,
-        height: 304,
-      },
-    ],
-    watchHint:
-      'En Pit ubicás la marca de frenado (BRAKE AT 24 m) antes del cajón; en Fuel controlás la ventana de parada y la recarga exacta cuando el margen se acorta.',
-  },
-  {
-    id: 'azul',
-    colorLabel: 'Azul',
-    meaningTitle: 'Tu posición',
-    description: 'Te ubica al instante en el mapa entre el tráfico.',
-    dots: ['#4a9df8'],
-    overlays: [
-      {
-        src: '/images/overlays/track-map@2x.png',
-        name: 'Track Map',
-        width: 658,
-        height: 274,
-      },
-    ],
-    watchHint:
-      'Tu marcador resaltado en azul te separa de inmediato del pelotón en Track Map para leer tráfico y elegir en qué hueco volver a pista.',
-  },
-  {
-    id: 'violeta',
-    colorLabel: 'Violeta',
-    meaningTitle: 'Vuelta rápida',
-    description: 'Referencia inmediata del mejor registro de la sesión.',
-    dots: ['#c47cf5'],
-    overlays: [
-      {
-        src: '/images/overlays/stint-analyzer@2x.png',
-        name: 'Stint Analyzer',
-        width: 410,
-        height: 510,
-      },
-    ],
-    watchHint:
-      'Sobre el fondo neutro del Stint Analyzer, tus vueltas personales y la vuelta rápida absoluta de la sesión se distinguen sin perder lectura en stints largos.',
-  },
-] as const
-
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 const GRID_TECH_BACKGROUND = {
@@ -125,25 +32,115 @@ const GRID_TECH_BACKGROUND = {
 export function ColorSystemSection() {
   const [activeStateId, setActiveStateId] = useState<SignalStateId>('verde')
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
+
+  const signalStates: readonly SignalState[] = [
+    {
+      id: 'verde',
+      colorLabel: t.colorSystem.states.verde.colorLabel,
+      meaningTitle: t.colorSystem.states.verde.meaningTitle,
+      description: t.colorSystem.states.verde.description,
+      dots: ['#1adb63'],
+      overlays: [
+        {
+          src: '/images/overlays/delta@2x.png',
+          name: 'Delta',
+          width: 677,
+          height: 172,
+        },
+      ],
+      watchHint: t.colorSystem.states.verde.watchHint,
+    },
+    {
+      id: 'amarillo',
+      colorLabel: t.colorSystem.states.amarillo.colorLabel,
+      meaningTitle: t.colorSystem.states.amarillo.meaningTitle,
+      description: t.colorSystem.states.amarillo.description,
+      dots: ['#ffd23f'],
+      overlays: [
+        {
+          src: '/images/overlays/flags@2x.png',
+          name: 'Flags',
+          width: 265,
+          height: 180,
+        },
+      ],
+      watchHint: t.colorSystem.states.amarillo.watchHint,
+    },
+    {
+      id: 'ambar-rojo',
+      colorLabel: t.colorSystem.states.ambarRojo.colorLabel,
+      meaningTitle: t.colorSystem.states.ambarRojo.meaningTitle,
+      description: t.colorSystem.states.ambarRojo.description,
+      dots: ['#f2a93b', '#fd3a53'],
+      overlays: [
+        {
+          src: '/images/overlays/pit@2x.png',
+          name: 'Pit',
+          width: 497,
+          height: 250,
+        },
+        {
+          src: '/images/overlays/fuel@2x.png',
+          name: 'Fuel',
+          width: 577,
+          height: 304,
+        },
+      ],
+      watchHint: t.colorSystem.states.ambarRojo.watchHint,
+    },
+    {
+      id: 'azul',
+      colorLabel: t.colorSystem.states.azul.colorLabel,
+      meaningTitle: t.colorSystem.states.azul.meaningTitle,
+      description: t.colorSystem.states.azul.description,
+      dots: ['#4a9df8'],
+      overlays: [
+        {
+          src: '/images/overlays/track-map@2x.png',
+          name: 'Track Map',
+          width: 658,
+          height: 274,
+        },
+      ],
+      watchHint: t.colorSystem.states.azul.watchHint,
+    },
+    {
+      id: 'violeta',
+      colorLabel: t.colorSystem.states.violeta.colorLabel,
+      meaningTitle: t.colorSystem.states.violeta.meaningTitle,
+      description: t.colorSystem.states.violeta.description,
+      dots: ['#c47cf5'],
+      overlays: [
+        {
+          src: '/images/overlays/stint-analyzer@2x.png',
+          name: 'Stint Analyzer',
+          width: 410,
+          height: 510,
+        },
+      ],
+      watchHint: t.colorSystem.states.violeta.watchHint,
+    },
+  ]
 
   const activeState =
-    SIGNAL_STATES.find((s) => s.id === activeStateId) ?? SIGNAL_STATES[0]
+    signalStates.find((s) => s.id === activeStateId) ?? signalStates[0]
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-      nextIndex = (index + 1) % SIGNAL_STATES.length
+      nextIndex = (index + 1) % signalStates.length
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + SIGNAL_STATES.length) % SIGNAL_STATES.length
+      nextIndex = (index - 1 + signalStates.length) % signalStates.length
     } else if (event.key === 'Home') {
       nextIndex = 0
     } else if (event.key === 'End') {
-      nextIndex = SIGNAL_STATES.length - 1
+      nextIndex = signalStates.length - 1
     }
 
     if (nextIndex !== null) {
       event.preventDefault()
-      const next = SIGNAL_STATES[nextIndex]
+      const next = signalStates[nextIndex]
       setActiveStateId(next.id)
       document.getElementById(`signal-tab-${next.id}`)?.focus()
     }
@@ -166,27 +163,26 @@ export function ColorSystemSection() {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
-                Lectura en carrera
+                {t.colorSystem.eyebrow}
               </p>
               <h2
                 id="color-system-heading"
                 className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-white sm:text-[32px]"
               >
-                El color solo aparece cuando hay que actuar
+                {t.colorSystem.heading}
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.6] text-[#9a9ab0]">
-                Fondo oscuro neutro, números grandes y cero decoración innecesaria.
-                Elegí un estado para ver cómo responde cada overlay en pista:
+                {t.colorSystem.subtitle}
               </p>
             </div>
 
             <div
               role="tablist"
-              aria-label="Estados visuales de los overlays"
+              aria-label={t.colorSystem.tabsAria}
               aria-orientation="vertical"
               className="mt-6 flex flex-col gap-2"
             >
-              {SIGNAL_STATES.map((state, index) => {
+              {signalStates.map((state, index) => {
                 const isSelected = state.id === activeState.id
                 return (
                   <button
@@ -298,7 +294,7 @@ export function ColorSystemSection() {
                     <img
                       key={overlay.src}
                       src={overlay.src}
-                      alt={`Overlay ${overlay.name} mostrando estado ${activeState.colorLabel}`}
+                      alt={`${overlay.name} ${t.colorSystem.imageAltState} ${activeState.colorLabel}`}
                       width={overlay.width}
                       height={overlay.height}
                       loading="lazy"
@@ -317,7 +313,9 @@ export function ColorSystemSection() {
             {/* Bottom Reading Legend */}
             <div className="border-t border-white/[0.08] bg-[#151516]/90 px-4 py-3.5 sm:px-5">
               <p className="text-[13.5px] leading-[1.55] text-[#9a9ab0]">
-                <span className="font-medium text-white">Qué mirar:</span>{' '}
+                <span className="font-medium text-white">
+                  {t.colorSystem.watchLabel}
+                </span>{' '}
                 {activeState.watchHint}
               </p>
             </div>

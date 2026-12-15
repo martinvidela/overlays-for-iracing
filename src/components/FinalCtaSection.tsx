@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Download } from 'lucide-react'
 import { LATEST_RELEASE_URL } from '../hooks/useLatestRelease'
+import { useLanguage } from '../i18n'
 
 interface FinalCtaSectionProps {
   version: string
@@ -10,6 +11,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function FinalCtaSection({ version }: FinalCtaSectionProps) {
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
   return (
     <section
@@ -55,13 +57,15 @@ export function FinalCtaSection({ version }: FinalCtaSectionProps) {
               id="final-cta-heading"
               className="mt-6 font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-[38px]"
             >
-              Probala en tu próxima carrera
+              {t.finalCta.heading}
             </h2>
 
             <p className="mx-auto mt-3 max-w-xl text-[15px] leading-[1.6] text-[#9a9ab0] sm:text-[16px]">
-              Incluye los 16 overlays, El Hub completo y el soporte para OBS{' '}
-              <span className="font-medium text-white">totalmente gratis</span>. Sin
-              planes pagos, sin funciones bloqueadas y sin tarjeta.
+              {t.finalCta.subtitlePart1}
+              <span className="font-medium text-white">
+                {t.finalCta.subtitleHighlight}
+              </span>
+              {t.finalCta.subtitlePart2}
             </p>
 
             <div className="mt-7 flex justify-center">
@@ -72,7 +76,7 @@ export function FinalCtaSection({ version }: FinalCtaSectionProps) {
                 className="inline-flex h-11 items-center justify-center gap-2.5 rounded-lg bg-[#268bfc] px-6 text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_10px_rgba(38,139,252,0.25)] transition-all duration-150 hover:bg-[#3895ff] active:bg-[#1e7ce8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#268bfc]"
               >
                 <Download className="h-4 w-4 stroke-[2.25]" />
-                <span>Descargar gratis para Windows</span>
+                <span>{t.finalCta.buttonLabel}</span>
                 <span className="rounded bg-black/20 px-1.5 py-0.5 font-mono text-[11.5px] tabular-nums text-white/90">
                   {version}
                 </span>
@@ -80,8 +84,7 @@ export function FinalCtaSection({ version }: FinalCtaSectionProps) {
             </div>
 
             <p className="mt-4 text-[13px] leading-relaxed text-[#9a9ab0]">
-              100% gratis • Windows 10 / 11 • 160 MB ZIP • Sin permisos de
-              administrador
+              {t.finalCta.specsLine}
             </p>
           </div>
         </motion.div>

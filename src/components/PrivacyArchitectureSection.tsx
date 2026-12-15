@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { HardDrive, KeyRound, ShieldCheck } from 'lucide-react'
 import { GITHUB_REPO_URL } from '../hooks/useLatestRelease'
+import { useLanguage } from '../i18n'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function PrivacyArchitectureSection() {
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
   return (
     <section
@@ -26,13 +28,13 @@ export function PrivacyArchitectureSection() {
         >
           <div className="max-w-2xl">
             <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
-              Privacidad y arquitectura
+              {t.privacy.eyebrow}
             </p>
             <h2
               id="privacy-heading"
               className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-white sm:text-[30px]"
             >
-              Tu telemetría no sale de tu PC
+              {t.privacy.heading}
             </h2>
           </div>
 
@@ -45,11 +47,10 @@ export function PrivacyArchitectureSection() {
                     <HardDrive className="h-4 w-4" />
                   </div>
                   <h3 className="mt-4 font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                    100% local en pista
+                    {t.privacy.col1.title}
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.6] text-[#9a9ab0]">
-                    Lee directo de la memoria de iRacing. Solo usa internet para el
-                    chat de Twitch, actualizaciones y cuentas.
+                    {t.privacy.col1.description}
                   </p>
                 </div>
               </article>
@@ -61,11 +62,10 @@ export function PrivacyArchitectureSection() {
                     <KeyRound className="h-4 w-4" />
                   </div>
                   <h3 className="mt-4 font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                    Cuenta gratis y simple
+                    {t.privacy.col2.title}
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.6] text-[#9a9ab0]">
-                    Cuenta gratuita mediante Supabase con email/contraseña o Google,
-                    sin formularios largos ni costos ocultos.
+                    {t.privacy.col2.description}
                   </p>
                 </div>
               </article>
@@ -77,14 +77,14 @@ export function PrivacyArchitectureSection() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <h3 className="mt-4 font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                    Firmadas + rollback automático
+                    {t.privacy.col3.title}
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.6] text-[#9a9ab0]">
-                    Actualizaciones con firma{' '}
+                    {t.privacy.col3.bodyPart1}
                     <code className="rounded border border-white/[0.08] bg-[#151516] px-1.5 py-0.5 font-mono text-[12px] text-white/90">
                       ed25519
-                    </code>{' '}
-                    desde{' '}
+                    </code>
+                    {t.privacy.col3.bodyPart2}
                     <a
                       href={GITHUB_REPO_URL}
                       target="_blank"
@@ -93,7 +93,7 @@ export function PrivacyArchitectureSection() {
                     >
                       patricio-ar/overlays-for-iracing
                     </a>
-                    : si una falla al arrancar, vuelve sola a la anterior.
+                    {t.privacy.col3.bodyPart3}
                   </p>
                 </div>
               </article>

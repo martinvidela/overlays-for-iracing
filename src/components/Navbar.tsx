@@ -6,18 +6,12 @@ import {
   LATEST_RELEASE_URL,
   WINDOWS_DOWNLOAD_URL,
 } from '../hooks/useLatestRelease'
+import { useLanguage, type Language } from '../i18n'
 import { HalfsecLogo } from './HalfsecLogo'
 
 interface NavbarProps {
   version: string
 }
-
-const NAV_LINKS = [
-  { label: 'Overlays', href: '#overlays' },
-  { label: 'El Hub', href: '#hub' },
-  { label: 'Rendimiento', href: '#rendimiento' },
-  { label: 'OBS', href: '#obs' },
-] as const
 
 function GitHubMark({ className }: { className?: string }) {
   return (
@@ -36,17 +30,68 @@ function GitHubMark({ className }: { className?: string }) {
   )
 }
 
+function LanguageSwitcher({
+  lang,
+  setLang,
+  ariaLabel,
+}: {
+  lang: Language
+  setLang: (lang: Language) => void
+  ariaLabel: string
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="inline-flex h-8 items-center rounded-md border border-white/[0.08] bg-[#1e1e1f] p-0.5 font-mono text-[11px] font-medium"
+    >
+      <button
+        type="button"
+        onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}
+        className={`h-full rounded-[4px] px-2 transition-colors ${
+          lang === 'en'
+            ? 'bg-white/[0.11] text-white'
+            : 'text-[#9a9ab0] hover:text-white'
+        }`}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang('es')}
+        aria-pressed={lang === 'es'}
+        className={`h-full rounded-[4px] px-2 transition-colors ${
+          lang === 'es'
+            ? 'bg-white/[0.11] text-white'
+            : 'text-[#9a9ab0] hover:text-white'
+        }`}
+      >
+        ES
+      </button>
+    </div>
+  )
+}
+
 export function Navbar({ version }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { lang, setLang, t } = useLanguage()
+
+  const navLinks = [
+    { label: t.nav.links.overlays, href: '#overlays' },
+    { label: t.nav.links.hub, href: '#hub' },
+    { label: t.nav.links.obs, href: '#obs' },
+    { label: t.nav.links.performance, href: '#rendimiento' },
+  ] as const
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#151516]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Left: Brand + Dynamic Version Badge */}
         <div className="flex items-center gap-2.5 lg:justify-self-start">
           <a
             href="#"
-            aria-label="Halfsec — Inicio"
+            aria-label={t.nav.homeAria}
             className="flex items-center rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
           >
             <HalfsecLogo variant="app" />
@@ -56,7 +101,7 @@ export function Navbar({ version }: NavbarProps) {
             href={LATEST_RELEASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            title="Ver última versión en GitHub"
+            title={t.nav.versionTitle}
             className="inline-flex items-center rounded-full border border-white/[0.08] bg-[#1e1e1f] px-2 py-0.5 text-[11px] font-medium whitespace-nowrap tabular-nums text-[#9a9ab0] transition-colors hover:border-white/[0.16] hover:text-white"
           >
             {version}
@@ -65,10 +110,10 @@ export function Navbar({ version }: NavbarProps) {
 
         {/* Center: Navigation Links */}
         <nav
-          aria-label="Navegación principal"
+          aria-label={t.nav.mainNavAria}
           className="hidden items-center gap-7 lg:flex lg:justify-self-center"
         >
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -79,13 +124,19 @@ export function Navbar({ version }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Right: GitHub + Primary Download CTA */}
-        <div className="hidden items-center gap-3 lg:flex lg:justify-self-end">
+        {/* Right: Language Switcher + GitHub + Primary Download CTA */}
+        <div className="hidden items-center gap-2.5 lg:flex lg:justify-self-end">
+          <LanguageSwitcher
+            lang={lang}
+            setLang={setLang}
+            ariaLabel={t.nav.langSwitchAria}
+          />
+
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Repositorio en GitHub"
+            aria-label={t.nav.githubAria}
             className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[13.5px] font-medium whitespace-nowrap text-[#9a9ab0] transition-colors duration-150 hover:bg-white/[0.04] hover:text-white"
           >
             <GitHubMark className="h-4 w-4" />
@@ -97,26 +148,32 @@ export function Navbar({ version }: NavbarProps) {
             className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#268bfc] px-3.5 text-[13.5px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-150 hover:bg-[#3895ff] active:bg-[#1e7ce8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#268bfc]"
           >
             <Download className="h-3.5 w-3.5 stroke-[2.25]" />
-            <span>Descargar gratis</span>
+            <span>{t.nav.downloadCta}</span>
           </a>
         </div>
 
         {/* Tablet & Mobile Controls */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher
+            lang={lang}
+            setLang={setLang}
+            ariaLabel={t.nav.langSwitchAria}
+          />
+
           <a
             href={WINDOWS_DOWNLOAD_URL}
             className="hidden h-9 items-center gap-2 rounded-lg bg-[#268bfc] px-3.5 text-[13px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors hover:bg-[#3895ff] sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5 stroke-[2.25]" />
-            <span>Descargar gratis</span>
+            <span>{t.nav.downloadCta}</span>
           </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1e1e1f] text-[#9a9ab0] transition-colors hover:text-white"
+            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#1e1e1f] text-[#9a9ab0] transition-colors hover:text-white"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -133,8 +190,8 @@ export function Navbar({ version }: NavbarProps) {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-white/[0.08] bg-[#151516]/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="mx-auto max-w-6xl space-y-1 px-4 py-4 sm:px-6">
-              {NAV_LINKS.map((link) => (
+            <div className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -153,7 +210,7 @@ export function Navbar({ version }: NavbarProps) {
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#1e1e1f] px-4 text-sm font-medium text-[#9a9ab0] transition-colors hover:text-white"
                 >
                   <GitHubMark className="h-4 w-4" />
-                  <span>Repositorio en GitHub</span>
+                  <span>{t.nav.githubRepoLabel}</span>
                 </a>
 
                 <a
@@ -162,7 +219,7 @@ export function Navbar({ version }: NavbarProps) {
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#268bfc] px-4 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors hover:bg-[#3895ff] sm:hidden"
                 >
                   <Download className="h-4 w-4 stroke-[2.25]" />
-                  <span>Descargar gratis</span>
+                  <span>{t.nav.downloadCta}</span>
                 </a>
               </div>
             </div>

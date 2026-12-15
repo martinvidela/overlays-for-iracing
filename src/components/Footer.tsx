@@ -1,14 +1,17 @@
 import { GITHUB_REPO_URL } from '../hooks/useLatestRelease'
+import { useLanguage } from '../i18n'
 import { HalfsecLogo } from './HalfsecLogo'
 
-const FOOTER_LINKS = [
-  { label: 'Overlays', href: '#overlays' },
-  { label: 'El Hub', href: '#hub' },
-  { label: 'Rendimiento', href: '#rendimiento' },
-  { label: 'OBS', href: '#obs' },
-] as const
-
 export function Footer() {
+  const { t } = useLanguage()
+
+  const footerLinks = [
+    { label: t.nav.links.overlays, href: '#overlays' },
+    { label: t.nav.links.hub, href: '#hub' },
+    { label: t.nav.links.obs, href: '#obs' },
+    { label: t.nav.links.performance, href: '#rendimiento' },
+  ] as const
+
   return (
     <footer className="border-t border-white/[0.06] bg-[#151516] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -16,7 +19,7 @@ export function Footer() {
           {/* Brand Mark (chicane-h.svg beside Halfsec) */}
           <a
             href="#"
-            aria-label="Halfsec — Volver arriba"
+            aria-label={t.footer.backToTopAria}
             className="inline-flex w-fit items-center rounded-md transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
           >
             <HalfsecLogo variant="mark" />
@@ -24,10 +27,10 @@ export function Footer() {
 
           {/* Navigation + GitHub */}
           <nav
-            aria-label="Enlaces del pie de página"
+            aria-label={t.footer.navAria}
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[#9a9ab0]"
           >
-            {FOOTER_LINKS.map((link) => (
+            {footerLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -50,9 +53,7 @@ export function Footer() {
         {/* Discreet Legal Notice */}
         <div className="mt-8 border-t border-white/[0.06] pt-6">
           <p className="max-w-3xl text-[12px] leading-relaxed text-[#9a9ab0]/80">
-            Los pilotos, tiempos, sesiones, mensajes del chat y canciones mostrados en
-            las capturas son datos de ejemplo. Halfsec es un proyecto independiente y
-            no está afiliado oficialmente a iRacing.com Motorsport Simulations.
+            {t.footer.legalNotice}
           </p>
         </div>
       </div>

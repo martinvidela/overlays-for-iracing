@@ -1,10 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Headset } from 'lucide-react'
+import { useLanguage } from '../i18n'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function UpcomingTeaserSection() {
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
   return (
     <section
@@ -30,19 +32,18 @@ export function UpcomingTeaserSection() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center rounded-md border border-white/[0.1] bg-[#151516] px-2 py-0.5 font-mono text-[11px] font-medium text-[#4aa3ff]">
-                  Próximamente
+                  {t.upcoming.badge}
                 </span>
                 <h2
                   id="upcoming-heading"
                   className="font-display text-[17px] font-bold tracking-[-0.015em] text-white sm:text-[18px]"
                 >
-                  Ingeniero de carrera con IA por radio
+                  {t.upcoming.heading}
                 </h2>
               </div>
 
               <p className="mt-1.5 text-[14px] leading-[1.55] text-[#9a9ab0]">
-                Hablale por radio en medio de la carrera para consultar ritmo, nafta
-                o estrategia sin sacar la vista de la pista.
+                {t.upcoming.description}
               </p>
             </div>
           </div>

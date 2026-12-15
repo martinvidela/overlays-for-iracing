@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
   Sun,
 } from 'lucide-react'
+import { useLanguage } from '../i18n'
 
 type HubTabId = 'home' | 'preview' | 'standings' | 'search' | 'sessions'
 type HubTheme = 'dark' | 'light'
@@ -26,74 +27,6 @@ interface HubTabConfig {
   darkDimensions: { width: number; height: number }
   lightDimensions?: { width: number; height: number }
 }
-
-const HUB_TABS: readonly HubTabConfig[] = [
-  {
-    id: 'home',
-    label: 'Resumen',
-    shortDescription:
-      'Tu última sesión, evolución de iRating en los últimos 7 días, mejores vueltas y estado general.',
-    darkSrc: '/images/hub/home-dark.png',
-    lightSrc: '/images/hub/home-light.png',
-    darkDimensions: { width: 1800, height: 1127 },
-    lightDimensions: { width: 1800, height: 1127 },
-  },
-  {
-    id: 'preview',
-    label: 'Vista previa',
-    shortDescription:
-      'Modo Test integrado con datos de ejemplo para diseñar y revisar tu pantalla sin abrir iRacing.',
-    darkSrc: '/images/hub/preview-dark.png',
-    lightSrc: '/images/hub/preview-light.png',
-    darkDimensions: { width: 1800, height: 1127 },
-    lightDimensions: { width: 1552, height: 953 },
-  },
-  {
-    id: 'standings',
-    label: 'Ajustes por overlay',
-    shortDescription:
-      'Perfiles automáticos por sesión (Práctica, Qualy, Carrera), ajustes por auto y soporte para carreras por equipo.',
-    darkSrc: '/images/hub/standings-dark.png',
-    lightSrc: '/images/hub/standings-light.png',
-    darkDimensions: { width: 1800, height: 1127 },
-    lightDimensions: { width: 1800, height: 1127 },
-  },
-  {
-    id: 'search',
-    label: 'Buscador rápido',
-    badge: 'Ctrl + K',
-    shortDescription:
-      'Encontrá cualquier overlay, ajuste o acción al instante desde el teclado sin recorrer menús.',
-    darkSrc: '/images/hub/search-dark.png',
-    darkDimensions: { width: 1800, height: 1127 },
-  },
-  {
-    id: 'sessions',
-    label: 'Historial',
-    shortDescription:
-      'Registro local de sesiones con posición, mejor vuelta, incidentes, iRating y consumo promedio.',
-    darkSrc: '/images/hub/sessions-dark.png',
-    darkDimensions: { width: 1800, height: 1127 },
-  },
-] as const
-
-const VISUAL_STYLES = [
-  {
-    name: 'Classic',
-    tone: 'bg-[#0d0d0e] border-white/20 text-white',
-    note: 'Contraste puro 80%',
-  },
-  {
-    name: 'Graphite',
-    tone: 'bg-[#232428] border-white/25 text-white',
-    note: 'Gris técnico neutro',
-  },
-  {
-    name: 'Paper',
-    tone: 'bg-[#f2f2f5] border-black/15 text-[#151516]',
-    note: 'Claro de alta lectura',
-  },
-] as const
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -121,8 +54,72 @@ export function HubShowcaseSection() {
   const [hubTheme, setHubTheme] = useState<HubTheme>('dark')
   const [layoutShot, setLayoutShot] = useState<EditLayoutShot>('drag')
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
-  const activeTab = HUB_TABS.find((t) => t.id === activeTabId) ?? HUB_TABS[0]
+  const hubTabs: readonly HubTabConfig[] = [
+    {
+      id: 'home',
+      label: t.hub.tabs.home.label,
+      shortDescription: t.hub.tabs.home.description,
+      darkSrc: '/images/hub/home-dark.png',
+      lightSrc: '/images/hub/home-light.png',
+      darkDimensions: { width: 1800, height: 1127 },
+      lightDimensions: { width: 1800, height: 1127 },
+    },
+    {
+      id: 'preview',
+      label: t.hub.tabs.preview.label,
+      shortDescription: t.hub.tabs.preview.description,
+      darkSrc: '/images/hub/preview-dark.png',
+      lightSrc: '/images/hub/preview-light.png',
+      darkDimensions: { width: 1800, height: 1127 },
+      lightDimensions: { width: 1552, height: 953 },
+    },
+    {
+      id: 'standings',
+      label: t.hub.tabs.standings.label,
+      shortDescription: t.hub.tabs.standings.description,
+      darkSrc: '/images/hub/standings-dark.png',
+      lightSrc: '/images/hub/standings-light.png',
+      darkDimensions: { width: 1800, height: 1127 },
+      lightDimensions: { width: 1800, height: 1127 },
+    },
+    {
+      id: 'search',
+      label: t.hub.tabs.search.label,
+      badge: 'Ctrl + K',
+      shortDescription: t.hub.tabs.search.description,
+      darkSrc: '/images/hub/search-dark.png',
+      darkDimensions: { width: 1800, height: 1127 },
+    },
+    {
+      id: 'sessions',
+      label: t.hub.tabs.sessions.label,
+      shortDescription: t.hub.tabs.sessions.description,
+      darkSrc: '/images/hub/sessions-dark.png',
+      darkDimensions: { width: 1800, height: 1127 },
+    },
+  ]
+
+  const visualStyles = [
+    {
+      name: 'Classic',
+      tone: 'bg-[#0d0d0e] border-white/20 text-white',
+      note: t.hub.editLayout.styles.classic,
+    },
+    {
+      name: 'Graphite',
+      tone: 'bg-[#232428] border-white/25 text-white',
+      note: t.hub.editLayout.styles.graphite,
+    },
+    {
+      name: 'Paper',
+      tone: 'bg-[#f2f2f5] border-black/15 text-[#151516]',
+      note: t.hub.editLayout.styles.paper,
+    },
+  ] as const
+
+  const activeTab = hubTabs.find((tab) => tab.id === activeTabId) ?? hubTabs[0]
   const supportsLightMode = Boolean(activeTab.lightSrc)
   const effectiveTheme: HubTheme =
     supportsLightMode && hubTheme === 'light' ? 'light' : 'dark'
@@ -153,17 +150,16 @@ export function HubShowcaseSection() {
         {/* Section Header */}
         <div className="max-w-2xl">
           <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
-            El Hub
+            {t.hub.eyebrow}
           </p>
           <h2
             id="hub-heading"
             className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-[36px]"
           >
-            Control total fuera y dentro del auto
+            {t.hub.heading}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#9a9ab0] sm:text-[16px]">
-            Una aplicación nativa rápida para configurar perfiles, probar tu pantalla
-            sin abrir el simulador y revisar cada tanda.
+            {t.hub.subtitle}
           </p>
         </div>
 
@@ -172,10 +168,10 @@ export function HubShowcaseSection() {
           {/* Lateral Navigation Tabs */}
           <div
             role="tablist"
-            aria-label="Vistas de El Hub"
+            aria-label={t.hub.tabsAria}
             className="flex flex-col gap-2"
           >
-            {HUB_TABS.map((tab) => {
+            {hubTabs.map((tab) => {
               const isSelected = tab.id === activeTab.id
               return (
                 <button
@@ -219,7 +215,7 @@ export function HubShowcaseSection() {
                       </kbd>
                     ) : tab.lightSrc ? (
                       <span className="text-[11px] font-medium text-[#9a9ab0]/75">
-                        Oscuro / Claro
+                        {t.hub.darkLightHint}
                       </span>
                     ) : null}
                   </div>
@@ -249,81 +245,84 @@ export function HubShowcaseSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
               />
-            {/* Precision Window Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#18181a] px-4 py-2.5">
-              <div className="flex items-center gap-2 text-[12.5px]">
-                <span className="font-mono text-[#9a9ab0]">El Hub</span>
-                <span className="text-white/25">/</span>
-                <span className="font-medium text-white">{activeTab.label}</span>
+
+              {/* Precision Window Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#18181a] px-4 py-2.5">
+                <div className="flex items-center gap-2 text-[12.5px]">
+                  <span className="font-mono text-[#9a9ab0]">
+                    {t.hub.toolbarRoot}
+                  </span>
+                  <span className="text-white/25">/</span>
+                  <span className="font-medium text-white">{activeTab.label}</span>
+                </div>
+
+                {/* Dark / Light Theme Switcher */}
+                {supportsLightMode ? (
+                  <div
+                    role="group"
+                    aria-label={t.hub.themeSwitchAria}
+                    className="inline-flex items-center gap-0.5 rounded-md border border-white/[0.08] bg-[#151516] p-0.5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setHubTheme('dark')}
+                      aria-pressed={effectiveTheme === 'dark'}
+                      className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                        effectiveTheme === 'dark'
+                          ? 'bg-[#268bfc] text-white'
+                          : 'text-[#9a9ab0] hover:text-white'
+                      }`}
+                    >
+                      <Moon className="h-3 w-3" />
+                      {t.hub.darkLabel}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHubTheme('light')}
+                      aria-pressed={effectiveTheme === 'light'}
+                      className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                        effectiveTheme === 'light'
+                          ? 'bg-[#268bfc] text-white'
+                          : 'text-[#9a9ab0] hover:text-white'
+                      }`}
+                    >
+                      <Sun className="h-3 w-3" />
+                      {t.hub.lightLabel}
+                    </button>
+                  </div>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#151516] px-2.5 py-1 text-[11.5px] font-medium text-[#9a9ab0]">
+                    <Moon className="h-3 w-3 text-[#4aa3ff]" />
+                    {t.hub.darkOnlyBadge}
+                  </span>
+                )}
               </div>
 
-              {/* Dark / Light Theme Switcher */}
-              {supportsLightMode ? (
-                <div
-                  role="group"
-                  aria-label="Alternar tema de la captura del Hub"
-                  className="inline-flex items-center gap-0.5 rounded-md border border-white/[0.08] bg-[#151516] p-0.5"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setHubTheme('dark')}
-                    aria-pressed={effectiveTheme === 'dark'}
-                    className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                      effectiveTheme === 'dark'
-                        ? 'bg-[#268bfc] text-white'
-                        : 'text-[#9a9ab0] hover:text-white'
-                    }`}
-                  >
-                    <Moon className="h-3 w-3" />
-                    Oscuro
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHubTheme('light')}
-                    aria-pressed={effectiveTheme === 'light'}
-                    className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                      effectiveTheme === 'light'
-                        ? 'bg-[#268bfc] text-white'
-                        : 'text-[#9a9ab0] hover:text-white'
-                    }`}
-                  >
-                    <Sun className="h-3 w-3" />
-                    Claro
-                  </button>
-                </div>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#151516] px-2.5 py-1 text-[11.5px] font-medium text-[#9a9ab0]">
-                  <Moon className="h-3 w-3 text-[#4aa3ff]" />
-                  Captura en modo oscuro
-                </span>
-              )}
-            </div>
-
-            {/* Fixed-Ratio Viewport prevents any layout jump between Dark & Light */}
-            <div
-              className={`relative aspect-[1800/1127] w-full overflow-hidden transition-colors duration-200 ${
-                effectiveTheme === 'light' ? 'bg-[#e7e8ec]' : 'bg-[#0d0d0e]'
-              }`}
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={`${activeTab.id}-${effectiveTheme}`}
-                  src={activeImageSrc}
-                  alt={`Captura real de El Hub — ${activeTab.label} (${
-                    effectiveTheme === 'light' ? 'modo claro' : 'modo oscuro'
-                  })`}
-                  width={activeDimensions.width}
-                  height={activeDimensions.height}
-                  loading="lazy"
-                  decoding="async"
-                  initial={shouldReduceMotion ? false : { opacity: 0.25 }}
-                  animate={{ opacity: 1 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0.25 }}
-                  transition={{ duration: 0.16, ease: EASE_OUT }}
-                  className="h-full w-full object-contain select-none"
-                />
-              </AnimatePresence>
-            </div>
+              {/* Fixed-Ratio Viewport prevents any layout jump between Dark & Light */}
+              <div
+                className={`relative aspect-[1800/1127] w-full overflow-hidden transition-colors duration-200 ${
+                  effectiveTheme === 'light' ? 'bg-[#e7e8ec]' : 'bg-[#0d0d0e]'
+                }`}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={`${activeTab.id}-${effectiveTheme}`}
+                    src={activeImageSrc}
+                    alt={`${t.hub.screenshotAltPrefix} ${activeTab.label} (${
+                      effectiveTheme === 'light' ? t.hub.modeLight : t.hub.modeDark
+                    })`}
+                    width={activeDimensions.width}
+                    height={activeDimensions.height}
+                    loading="lazy"
+                    decoding="async"
+                    initial={shouldReduceMotion ? false : { opacity: 0.25 }}
+                    animate={{ opacity: 1 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0.25 }}
+                    transition={{ duration: 0.16, ease: EASE_OUT }}
+                    className="h-full w-full object-contain select-none"
+                  />
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>
@@ -340,36 +339,36 @@ export function HubShowcaseSection() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
           />
+
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Copy & 3 Visual Styles */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
                 <span className="inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
                   <Move className="h-3.5 w-3.5" />
-                  Edit Layout
+                  {t.hub.editLayout.eyebrow}
                 </span>
 
                 <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-[26px]">
-                  Arrastrá, estirá con imán y elegí tu estilo
+                  {t.hub.editLayout.heading}
                 </h3>
 
                 <p className="mt-3 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
-                  Acomodá cada overlay directo sobre la pantalla: arrastrá para
-                  ubicarlo, estirá desde cualquier esquina y apoyate en el{' '}
-                  <span className="font-medium text-white">imán a los bordes</span>{' '}
-                  para que todo quede alineado al píxel (o mantené{' '}
+                  {t.hub.editLayout.bodyPart1}
+                  <span className="font-medium text-white">
+                    {t.hub.editLayout.bodyHighlight}
+                  </span>
+                  {t.hub.editLayout.bodyPart2}
                   <kbd className="rounded border border-white/[0.1] bg-[#151516] px-1.5 py-0.5 font-mono text-[11px] text-white/90">
                     Shift
-                  </kbd>{' '}
-                  para movimiento libre).
+                  </kbd>
+                  {t.hub.editLayout.bodyPart3}
                 </p>
 
                 <ul className="m-0 mt-5 space-y-2.5 p-0 text-[13.5px] text-[#9a9ab0]">
                   <li className="flex items-center gap-2.5">
                     <Magnet className="h-4 w-4 shrink-0 text-[#4aa3ff]" />
-                    <span>
-                      Guías magnéticas a bordes y coordenadas exactas en vivo.
-                    </span>
+                    <span>{t.hub.editLayout.bulletSnap}</span>
                   </li>
                 </ul>
               </div>
@@ -378,14 +377,14 @@ export function HubShowcaseSection() {
               <div className="mt-7 border-t border-white/[0.08] pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-[12px] font-medium tracking-[0.04em] text-[#9a9ab0] uppercase">
-                    3 estilos visuales incluidos
+                    {t.hub.editLayout.stylesHeading}
                   </p>
                   <span className="font-mono text-[11px] text-[#9a9ab0]">
-                    Sólido o Acrylic Win 11
+                    {t.hub.editLayout.stylesTag}
                   </span>
                 </div>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {VISUAL_STYLES.map((style) => (
+                  {visualStyles.map((style) => (
                     <div
                       key={style.name}
                       className="rounded-lg border border-white/[0.08] bg-[#151516] p-2.5"
@@ -406,12 +405,11 @@ export function HubShowcaseSection() {
                   ))}
                 </div>
                 <p className="mt-3 text-[12.5px] leading-[1.55] text-[#9a9ab0]">
-                  Cada look permite elegir{' '}
+                  {t.hub.editLayout.stylesNotePart1}
                   <span className="font-medium text-white">
-                    fondo sólido o vidrio (Acrylic de Windows 11)
-                  </span>{' '}
-                  con opacidad regulable, incluyendo soporte completo para carreras
-                  por equipo.
+                    {t.hub.editLayout.stylesNoteHighlight}
+                  </span>
+                  {t.hub.editLayout.stylesNotePart2}
                 </p>
               </div>
             </div>
@@ -421,13 +419,13 @@ export function HubShowcaseSection() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#18181a] px-4 py-2.5">
                 <span className="font-mono text-[12px] text-[#9a9ab0]">
                   {layoutShot === 'drag'
-                    ? 'Arrastre activo · X 220 Y 170 · Imán habilitado'
-                    : 'Modo edición · Escala y bordes activos'}
+                    ? t.hub.editLayout.statusDrag
+                    : t.hub.editLayout.statusOverview}
                 </span>
 
                 <div
                   role="group"
-                  aria-label="Capturas de Edit Layout"
+                  aria-label={t.hub.editLayout.shotsAria}
                   className="inline-flex items-center gap-0.5 rounded-md border border-white/[0.08] bg-[#151516] p-0.5"
                 >
                   <button
@@ -440,7 +438,7 @@ export function HubShowcaseSection() {
                         : 'text-[#9a9ab0] hover:text-white'
                     }`}
                   >
-                    Imán en vivo
+                    {t.hub.editLayout.shotDragBtn}
                   </button>
                   <button
                     type="button"
@@ -452,7 +450,7 @@ export function HubShowcaseSection() {
                         : 'text-[#9a9ab0] hover:text-white'
                     }`}
                   >
-                    Vista completa
+                    {t.hub.editLayout.shotOverviewBtn}
                   </button>
                 </div>
               </div>
@@ -466,8 +464,8 @@ export function HubShowcaseSection() {
                   }
                   alt={
                     layoutShot === 'drag'
-                      ? 'Edit Layout en iRacing arrastrando Standings con guías magnéticas y coordenadas exactas'
-                      : 'Edit Layout en iRacing mostrando todos los overlays con manejadores de tamaño en las esquinas'
+                      ? t.hub.editLayout.shotDragAlt
+                      : t.hub.editLayout.shotOverviewAlt
                   }
                   width={1920}
                   height={1140}

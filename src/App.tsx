@@ -3,6 +3,7 @@ import { FinalCtaSection } from './components/FinalCtaSection'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HubShowcaseSection } from './components/HubShowcaseSection'
+import { LanguageProvider } from './components/LanguageProvider'
 import { MetricsStrip } from './components/MetricsStrip'
 import { Navbar } from './components/Navbar'
 import { ObsStreamSection } from './components/ObsStreamSection'
@@ -16,22 +17,24 @@ export function App() {
   const { version } = useLatestRelease()
 
   return (
-    <div className="min-h-screen bg-[#151516] text-white">
-      <Navbar version={version} />
-      <main>
-        <Hero version={version} />
-        <MetricsStrip />
-        <OverlaysShowcase />
-        <HubShowcaseSection />
-        <ColorSystemSection />
-        <PerformanceSection />
-        <ObsStreamSection />
-        <PrivacyArchitectureSection />
-        <UpcomingTeaserSection />
-        <FinalCtaSection version={version} />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen bg-[#151516] text-white">
+        <Navbar version={version} />
+        <main>
+          <Hero version={version} />
+          <MetricsStrip />
+          <OverlaysShowcase />
+          <HubShowcaseSection />
+          <ColorSystemSection />
+          <ObsStreamSection />
+          <PerformanceSection />
+          <PrivacyArchitectureSection />
+          <UpcomingTeaserSection />
+          <FinalCtaSection version={version} />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   )
 }
 

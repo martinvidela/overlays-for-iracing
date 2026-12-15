@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Cpu, Feather, Gauge, PowerOff } from 'lucide-react'
+import { useLanguage } from '../i18n'
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -7,6 +8,7 @@ const CORE_INDICES = Array.from({ length: 16 }, (_, i) => i)
 
 export function PerformanceSection() {
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
 
   const cardMotion = (delay = 0) =>
     shouldReduceMotion
@@ -22,7 +24,7 @@ export function PerformanceSection() {
     <section
       id="rendimiento"
       aria-labelledby="performance-heading"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-[#101216] py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-[#151516] py-20 sm:py-24 lg:py-28"
     >
       {/* Subtle technical grid texture */}
       <div
@@ -34,23 +36,22 @@ export function PerformanceSection() {
         {/* Section Header */}
         <div className="max-w-2xl">
           <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
-            Ingeniería y rendimiento
+            {t.performance.eyebrow}
           </p>
           <h2
             id="performance-heading"
             className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-[36px]"
           >
-            Diseñada para no tocar tus FPS
+            {t.performance.heading}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#9a9ab0] sm:text-[16px]">
-            Ejecución nativa en Windows pensada para carreras largas, grillas llenas y
-            simuladores exigentes con VR o triples.
+            {t.performance.subtitle}
           </p>
         </div>
 
         {/* Bento Grid */}
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
-          {/* Card 1 (Main Large): Medido en carrera real */}
+          {/* Card 1 (Main Large): Measured in a real race */}
           <motion.article
             {...cardMotion(0)}
             className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 md:col-span-2 lg:col-span-7"
@@ -63,10 +64,10 @@ export function PerformanceSection() {
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                   <Cpu className="h-4 w-4 text-[#4aa3ff]" />
-                  Medido en carrera real
+                  {t.performance.card1.tag}
                 </span>
                 <span className="rounded border border-white/[0.08] bg-[#151516] px-2.5 py-0.5 font-mono text-[11px] text-[#9a9ab0]">
-                  60 autos · 14 overlays
+                  {t.performance.card1.specPill}
                 </span>
               </div>
 
@@ -75,27 +76,32 @@ export function PerformanceSection() {
                   9%
                 </span>
                 <span className="text-[15px] font-medium text-[#9a9ab0] sm:text-[16px]">
-                  de un solo núcleo{' '}
+                  {t.performance.card1.unitLead}{' '}
                   <strong className="font-semibold text-white">
-                    (&lt; 1% en un CPU de 16 núcleos)
+                    {t.performance.card1.unitHighlight}
                   </strong>
                 </span>
               </div>
 
               <p className="mt-3 max-w-xl text-[14.5px] leading-[1.6] text-[#9a9ab0]">
-                Medición real en pista con grilla completa de{' '}
-                <span className="font-medium text-white">60 autos en pista</span> y{' '}
-                <span className="font-medium text-white">14 overlays prendidos</span>{' '}
-                en simultáneo.
+                {t.performance.card1.bodyPart1}
+                <span className="font-medium text-white">
+                  {t.performance.card1.bodyCars}
+                </span>
+                {t.performance.card1.bodyAnd}
+                <span className="font-medium text-white">
+                  {t.performance.card1.bodyOverlays}
+                </span>
+                {t.performance.card1.bodyPart2}
               </p>
             </div>
 
             {/* Technical 16-Core Load Schematic */}
             <div className="mt-6 rounded-lg border border-white/[0.08] bg-[#0d0d0e] p-4">
               <div className="flex items-center justify-between text-[11.5px] text-[#9a9ab0]">
-                <span className="font-mono">Distribución en CPU de 16 núcleos</span>
+                <span className="font-mono">{t.performance.card1.coreTitle}</span>
                 <span className="font-mono text-white tabular-nums">
-                  Total &lt; 1% CPU
+                  {t.performance.card1.coreTotal}
                 </span>
               </div>
 
@@ -130,7 +136,7 @@ export function PerformanceSection() {
             </div>
           </motion.article>
 
-          {/* Card 2: 1 ms por cuadro */}
+          {/* Card 2: 1 ms per frame */}
           <motion.article
             {...cardMotion(0.06)}
             className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-5"
@@ -142,24 +148,28 @@ export function PerformanceSection() {
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <Gauge className="h-4 w-4 text-[#4aa3ff]" />
-                Telemetría a 60 Hz
+                {t.performance.card2.tag}
               </span>
 
               <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white tabular-nums sm:text-[34px]">
-                1 ms <span className="text-xl font-semibold text-[#9a9ab0]">por cuadro</span>
+                1 ms{' '}
+                <span className="text-xl font-semibold text-[#9a9ab0]">
+                  {t.performance.card2.perFrame}
+                </span>
               </h3>
 
               <p className="mt-3 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
-                Lectura directa de la memoria compartida de iRacing a 60 Hz, sin
-                intermediarios de red ni latencia perceptible en pantalla.
+                {t.performance.card2.description}
               </p>
             </div>
 
             {/* Frame Budget Technical Meter */}
             <div className="mt-6 rounded-lg border border-white/[0.08] bg-[#0d0d0e] p-4">
               <div className="flex items-center justify-between font-mono text-[11.5px]">
-                <span className="text-white">Cálculo: 1.0 ms</span>
-                <span className="text-[#9a9ab0]">Ventana 60 Hz: 16.67 ms</span>
+                <span className="text-white">{t.performance.card2.calcLabel}</span>
+                <span className="text-[#9a9ab0]">
+                  {t.performance.card2.windowLabel}
+                </span>
               </div>
               <div
                 aria-hidden="true"
@@ -168,12 +178,12 @@ export function PerformanceSection() {
                 <div className="w-[6%] rounded-full bg-gradient-to-r from-[#268bfc] to-[#4aa3ff]" />
               </div>
               <p className="mt-2 font-mono text-[11px] text-[#9a9ab0]">
-                94% del presupuesto por cuadro queda libre
+                {t.performance.card2.budgetFree}
               </p>
             </div>
           </motion.article>
 
-          {/* Card 3: Cero consumo en reposo */}
+          {/* Card 3: Zero idle overhead */}
           <motion.article
             {...cardMotion(0.12)}
             className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
@@ -185,30 +195,37 @@ export function PerformanceSection() {
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <PowerOff className="h-4 w-4 text-[#4aa3ff]" />
-                Eficiencia estricta
+                {t.performance.card3.tag}
               </span>
               <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                Cero consumo en reposo
+                {t.performance.card3.heading}
               </h3>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
-                Si un overlay está apagado, no consume nada. Si minimizás el Hub, no
-                hace trabajo de fondo.
+                {t.performance.card3.description}
               </p>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div className="flex items-center justify-between rounded-md border border-white/[0.07] bg-[#151516] px-3 py-2 font-mono text-[11.5px]">
-                <span className="text-[#9a9ab0]">Overlay apagado</span>
-                <span className="text-white">0% CPU</span>
+                <span className="text-[#9a9ab0]">
+                  {t.performance.card3.statOffLabel}
+                </span>
+                <span className="text-white">
+                  {t.performance.card3.statOffValue}
+                </span>
               </div>
               <div className="flex items-center justify-between rounded-md border border-white/[0.07] bg-[#151516] px-3 py-2 font-mono text-[11.5px]">
-                <span className="text-[#9a9ab0]">Hub minimizado</span>
-                <span className="text-white">0 ciclos</span>
+                <span className="text-[#9a9ab0]">
+                  {t.performance.card3.statMinLabel}
+                </span>
+                <span className="text-white">
+                  {t.performance.card3.statMinValue}
+                </span>
               </div>
             </div>
           </motion.article>
 
-          {/* Card 4: Liviana y sin fricción */}
+          {/* Card 4: Lightweight & hassle-free */}
           <motion.article
             {...cardMotion(0.18)}
             className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
@@ -220,24 +237,18 @@ export function PerformanceSection() {
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <Feather className="h-4 w-4 text-[#4aa3ff]" />
-                Instalación limpia
+                {t.performance.card4.tag}
               </span>
               <h3 className="mt-3 font-display text-xl font-bold tracking-[-0.02em] text-white sm:text-[22px]">
-                Liviana y sin fricción
+                {t.performance.card4.heading}
               </h3>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9a9ab0]">
-                Descarga de 160 MB (375 MB instalada). Windows 10 y 11, sin permisos
-                de administrador y sin peleas con el antivirus.
+                {t.performance.card4.description}
               </p>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              {[
-                '160 MB descarga',
-                '375 MB instalada',
-                'Windows 10 / 11',
-                'Sin permisos Admin',
-              ].map((badge) => (
+              {t.performance.card4.badges.map((badge) => (
                 <span
                   key={badge}
                   className="rounded-md border border-white/[0.07] bg-[#151516] px-2.5 py-1.5 font-mono text-[11.5px] text-[#9a9ab0]"

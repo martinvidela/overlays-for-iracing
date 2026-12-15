@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useLanguage } from '../i18n'
 
 type CategoryId = 'pista' | 'tu-auto' | 'ritmo-nafta' | 'carrera' | 'stream'
 
@@ -27,222 +28,6 @@ interface OverlayCategory {
   items: readonly OverlayItem[]
 }
 
-const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
-  {
-    id: 'pista',
-    label: 'Pista',
-    items: [
-      {
-        id: 'standings',
-        name: 'Standings',
-        description:
-          'Soporte multiclase y por equipos con SOF, iRating, diferencias por sector y paradas.',
-        imageSrc: '/images/overlays/standings@2x.png',
-        width: 1262,
-        height: 712,
-      },
-      {
-        id: 'relative',
-        name: 'Relative',
-        description:
-          'Distancia en segundos a los autos cercanos, rezagados e incidentes.',
-        imageSrc: '/images/overlays/relative@2x.png',
-        width: 868,
-        height: 437,
-      },
-      {
-        id: 'radar',
-        name: 'Radar',
-        description:
-          'Barras laterales de proximidad para correr puerta a puerta sin estorbar.',
-        imageSrc: '/images/overlays/radar@2x.png',
-        width: 977,
-        height: 256,
-      },
-      {
-        id: 'track-map',
-        name: 'Track Map',
-        description:
-          '471 pistas ya dibujadas; las que falten se dibujan solas en tu primera vuelta.',
-        imageSrc: '/images/overlays/track-map@2x.png',
-        width: 658,
-        height: 274,
-      },
-    ],
-  },
-  {
-    id: 'tu-auto',
-    label: 'Tu auto',
-    items: [
-      {
-        id: 'pedals',
-        name: 'Pedals',
-        description:
-          'Arcos de freno, acelerador y embrague con marcha, velocidad y volante.',
-        imageSrc: '/images/overlays/pedals@2x.png',
-        width: 364,
-        height: 184,
-      },
-      {
-        id: 'input-graph',
-        name: 'Input Graph',
-        description:
-          'Trazo continuo a 60 Hz de pedales, modulación y activación de ABS.',
-        imageSrc: '/images/overlays/input-graph@2x.png',
-        width: 616,
-        height: 184,
-      },
-      {
-        id: 'car-bar',
-        name: 'Car Bar',
-        description:
-          'Estado de limitador, luces y ABS con ajuste vivo de BB, TC y mapa.',
-        imageSrc: '/images/overlays/car-bar@2x.png',
-        width: 723,
-        height: 76,
-      },
-      {
-        id: 'pit',
-        name: 'Pit',
-        description:
-          'Velocidad vs. límite de boxes, distancia al cajón y servicio pedido.',
-        imageSrc: '/images/overlays/pit@2x.png',
-        width: 497,
-        height: 250,
-      },
-    ],
-  },
-  {
-    id: 'ritmo-nafta',
-    label: 'Ritmo y nafta',
-    items: [
-      {
-        id: 'delta',
-        name: 'Delta',
-        description:
-          'Barra en vivo contra tu mejor vuelta, último registro y tiempo proyectado.',
-        imageSrc: '/images/overlays/delta@2x.png',
-        width: 677,
-        height: 172,
-      },
-      {
-        id: 'fuel',
-        name: 'Fuel',
-        description:
-          'Aprende consumo por auto y pista ignorando vueltas con amarilla o boxes.',
-        imageSrc: '/images/overlays/fuel@2x.png',
-        width: 577,
-        height: 304,
-      },
-      {
-        id: 'stint-analyzer',
-        name: 'Stint Analyzer',
-        description:
-          'Vuelta a vuelta del stint con promedio, mejor registro e invalidadas.',
-        imageSrc: '/images/overlays/stint-analyzer@2x.png',
-        width: 410,
-        height: 510,
-      },
-    ],
-  },
-  {
-    id: 'carrera',
-    label: 'Carrera',
-    items: [
-      {
-        id: 'session',
-        name: 'Session',
-        description:
-          'Tiempo restante, vueltas estimadas, reloj de sesión y barra de avance.',
-        imageSrc: '/images/overlays/session@2x.png',
-        width: 417,
-        height: 168,
-      },
-      {
-        id: 'flags',
-        name: 'Flags',
-        description:
-          'Banderas de pista en tiempo real con indicador de sector afectado.',
-        imageSrc: '/images/overlays/flags@2x.png',
-        width: 265,
-        height: 180,
-      },
-      {
-        id: 'weather',
-        name: 'Weather',
-        description:
-          'Temperatura de pista y aire con tendencia, goma acumulada y viento.',
-        imageSrc: '/images/overlays/weather@2x.png',
-        width: 385,
-        height: 409,
-      },
-    ],
-  },
-  {
-    id: 'stream',
-    label: 'Stream',
-    items: [
-      {
-        id: 'twitch-chat',
-        name: 'Chat de Twitch',
-        description:
-          'Mensajes, suscripciones y menciones de tu canal en formato compacto o ancho.',
-        imageSrc: '/images/overlays/chat@2x.png',
-        width: 800,
-        height: 840,
-        variants: [
-          {
-            id: 'chat',
-            label: 'Compacto',
-            imageSrc: '/images/overlays/chat@2x.png',
-            width: 800,
-            height: 840,
-          },
-          {
-            id: 'chat-wide',
-            label: 'Ancho',
-            imageSrc: '/images/overlays/chat-wide@2x.png',
-            width: 1050,
-            height: 650,
-          },
-        ],
-      },
-      {
-        id: 'music',
-        name: 'Music',
-        description:
-          'Canción y progreso actual en Windows con 3 formatos: cápsula, barra o portada.',
-        imageSrc: '/images/overlays/music@2x.png',
-        width: 800,
-        height: 180,
-        variants: [
-          {
-            id: 'music',
-            label: 'Cápsula',
-            imageSrc: '/images/overlays/music@2x.png',
-            width: 800,
-            height: 180,
-          },
-          {
-            id: 'music-strip',
-            label: 'Barra',
-            imageSrc: '/images/overlays/music-strip@2x.png',
-            width: 750,
-            height: 75,
-          },
-          {
-            id: 'music-cover',
-            label: 'Portada',
-            imageSrc: '/images/overlays/music-cover@2x.png',
-            width: 450,
-            height: 620,
-          },
-        ],
-      },
-    ],
-  },
-] as const
-
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 const GRID_TECH_BACKGROUND = {
@@ -258,9 +43,210 @@ export function OverlaysShowcase() {
     music: 'music',
   })
   const shouldReduceMotion = useReducedMotion()
+  const { t } = useLanguage()
+
+  const categories: readonly OverlayCategory[] = [
+    {
+      id: 'pista',
+      label: t.overlays.categories.pista,
+      items: [
+        {
+          id: 'standings',
+          name: t.overlays.items.standings.name,
+          description: t.overlays.items.standings.description,
+          imageSrc: '/images/overlays/standings@2x.png',
+          width: 1262,
+          height: 712,
+        },
+        {
+          id: 'relative',
+          name: t.overlays.items.relative.name,
+          description: t.overlays.items.relative.description,
+          imageSrc: '/images/overlays/relative@2x.png',
+          width: 868,
+          height: 437,
+        },
+        {
+          id: 'radar',
+          name: t.overlays.items.radar.name,
+          description: t.overlays.items.radar.description,
+          imageSrc: '/images/overlays/radar@2x.png',
+          width: 977,
+          height: 256,
+        },
+        {
+          id: 'track-map',
+          name: t.overlays.items.trackMap.name,
+          description: t.overlays.items.trackMap.description,
+          imageSrc: '/images/overlays/track-map@2x.png',
+          width: 658,
+          height: 274,
+        },
+      ],
+    },
+    {
+      id: 'tu-auto',
+      label: t.overlays.categories.tuAuto,
+      items: [
+        {
+          id: 'pedals',
+          name: t.overlays.items.pedals.name,
+          description: t.overlays.items.pedals.description,
+          imageSrc: '/images/overlays/pedals@2x.png',
+          width: 364,
+          height: 184,
+        },
+        {
+          id: 'input-graph',
+          name: t.overlays.items.inputGraph.name,
+          description: t.overlays.items.inputGraph.description,
+          imageSrc: '/images/overlays/input-graph@2x.png',
+          width: 616,
+          height: 184,
+        },
+        {
+          id: 'car-bar',
+          name: t.overlays.items.carBar.name,
+          description: t.overlays.items.carBar.description,
+          imageSrc: '/images/overlays/car-bar@2x.png',
+          width: 723,
+          height: 76,
+        },
+        {
+          id: 'pit',
+          name: t.overlays.items.pit.name,
+          description: t.overlays.items.pit.description,
+          imageSrc: '/images/overlays/pit@2x.png',
+          width: 497,
+          height: 250,
+        },
+      ],
+    },
+    {
+      id: 'ritmo-nafta',
+      label: t.overlays.categories.ritmoNafta,
+      items: [
+        {
+          id: 'delta',
+          name: t.overlays.items.delta.name,
+          description: t.overlays.items.delta.description,
+          imageSrc: '/images/overlays/delta@2x.png',
+          width: 677,
+          height: 172,
+        },
+        {
+          id: 'fuel',
+          name: t.overlays.items.fuel.name,
+          description: t.overlays.items.fuel.description,
+          imageSrc: '/images/overlays/fuel@2x.png',
+          width: 577,
+          height: 304,
+        },
+        {
+          id: 'stint-analyzer',
+          name: t.overlays.items.stintAnalyzer.name,
+          description: t.overlays.items.stintAnalyzer.description,
+          imageSrc: '/images/overlays/stint-analyzer@2x.png',
+          width: 410,
+          height: 510,
+        },
+      ],
+    },
+    {
+      id: 'carrera',
+      label: t.overlays.categories.carrera,
+      items: [
+        {
+          id: 'session',
+          name: t.overlays.items.session.name,
+          description: t.overlays.items.session.description,
+          imageSrc: '/images/overlays/session@2x.png',
+          width: 417,
+          height: 168,
+        },
+        {
+          id: 'flags',
+          name: t.overlays.items.flags.name,
+          description: t.overlays.items.flags.description,
+          imageSrc: '/images/overlays/flags@2x.png',
+          width: 265,
+          height: 180,
+        },
+        {
+          id: 'weather',
+          name: t.overlays.items.weather.name,
+          description: t.overlays.items.weather.description,
+          imageSrc: '/images/overlays/weather@2x.png',
+          width: 385,
+          height: 409,
+        },
+      ],
+    },
+    {
+      id: 'stream',
+      label: t.overlays.categories.stream,
+      items: [
+        {
+          id: 'twitch-chat',
+          name: t.overlays.items.twitchChat.name,
+          description: t.overlays.items.twitchChat.description,
+          imageSrc: '/images/overlays/chat@2x.png',
+          width: 800,
+          height: 840,
+          variants: [
+            {
+              id: 'chat',
+              label: t.overlays.items.twitchChat.variants.compact,
+              imageSrc: '/images/overlays/chat@2x.png',
+              width: 800,
+              height: 840,
+            },
+            {
+              id: 'chat-wide',
+              label: t.overlays.items.twitchChat.variants.wide,
+              imageSrc: '/images/overlays/chat-wide@2x.png',
+              width: 1050,
+              height: 650,
+            },
+          ],
+        },
+        {
+          id: 'music',
+          name: t.overlays.items.music.name,
+          description: t.overlays.items.music.description,
+          imageSrc: '/images/overlays/music@2x.png',
+          width: 800,
+          height: 180,
+          variants: [
+            {
+              id: 'music',
+              label: t.overlays.items.music.variants.pill,
+              imageSrc: '/images/overlays/music@2x.png',
+              width: 800,
+              height: 180,
+            },
+            {
+              id: 'music-strip',
+              label: t.overlays.items.music.variants.strip,
+              imageSrc: '/images/overlays/music-strip@2x.png',
+              width: 750,
+              height: 75,
+            },
+            {
+              id: 'music-cover',
+              label: t.overlays.items.music.variants.cover,
+              imageSrc: '/images/overlays/music-cover@2x.png',
+              width: 450,
+              height: 620,
+            },
+          ],
+        },
+      ],
+    },
+  ]
 
   const currentCategory =
-    OVERLAY_CATEGORIES.find((cat) => cat.id === activeCategory) ?? OVERLAY_CATEGORIES[0]
+    categories.find((cat) => cat.id === activeCategory) ?? categories[0]
 
   const gridColsClass =
     currentCategory.items.length === 3
@@ -270,18 +256,18 @@ export function OverlaysShowcase() {
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null
     if (event.key === 'ArrowRight') {
-      nextIndex = (index + 1) % OVERLAY_CATEGORIES.length
+      nextIndex = (index + 1) % categories.length
     } else if (event.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + OVERLAY_CATEGORIES.length) % OVERLAY_CATEGORIES.length
+      nextIndex = (index - 1 + categories.length) % categories.length
     } else if (event.key === 'Home') {
       nextIndex = 0
     } else if (event.key === 'End') {
-      nextIndex = OVERLAY_CATEGORIES.length - 1
+      nextIndex = categories.length - 1
     }
 
     if (nextIndex !== null) {
       event.preventDefault()
-      const nextCategory = OVERLAY_CATEGORIES[nextIndex]
+      const nextCategory = categories[nextIndex]
       setActiveCategory(nextCategory.id)
       const nextButton = document.getElementById(`overlay-tab-${nextCategory.id}`)
       nextButton?.focus()
@@ -292,34 +278,33 @@ export function OverlaysShowcase() {
     <section
       id="overlays"
       aria-labelledby="overlays-heading"
-      className="scroll-mt-20 py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 bg-[#151516] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header + Segmented Control */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
-              Los 16 overlays
+              {t.overlays.eyebrow}
             </p>
             <h2
               id="overlays-heading"
               className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-[36px]"
             >
-              Cada dato en su lugar
+              {t.overlays.heading}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#9a9ab0] sm:text-[16px]">
-              Activá solo los módulos que usás en pista. Todos mantienen la misma
-              escala visual y se configuran por categoría.
+              {t.overlays.subtitle}
             </p>
           </div>
 
           {/* Technical Segmented Tabs */}
           <div
             role="tablist"
-            aria-label="Categorías de overlays"
+            aria-label={t.overlays.tabsAria}
             className="inline-flex max-w-full flex-wrap items-center gap-1 self-start rounded-md border border-white/[0.08] bg-[#1e1e1f] p-1 lg:self-end"
           >
-            {OVERLAY_CATEGORIES.map((category, index) => {
+            {categories.map((category, index) => {
               const isSelected = category.id === activeCategory
               return (
                 <button
@@ -403,7 +388,7 @@ export function OverlaysShowcase() {
                       <img
                         key={displaySrc}
                         src={displaySrc}
-                        alt={`Overlay ${item.name} de Halfsec`}
+                        alt={`${t.overlays.imageAltPrefix} ${item.name}`}
                         width={displayWidth}
                         height={displayHeight}
                         loading="lazy"
@@ -423,7 +408,7 @@ export function OverlaysShowcase() {
                           {item.variants && (
                             <div
                               role="group"
-                              aria-label={`Formato de ${item.name}`}
+                              aria-label={`${t.overlays.formatGroupAria} ${item.name}`}
                               className="inline-flex items-center gap-0.5 rounded-md border border-white/[0.08] bg-[#151516] p-0.5"
                             >
                               {item.variants.map((variant) => {
