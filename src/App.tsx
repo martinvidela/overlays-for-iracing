@@ -9,6 +9,7 @@ import { ObsStreamSection } from './components/ObsStreamSection'
 import { OverlaysShowcase } from './components/OverlaysShowcase'
 import { PerformanceSection } from './components/PerformanceSection'
 import { PrivacyArchitectureSection } from './components/PrivacyArchitectureSection'
+import { UpcomingTeaserSection } from './components/UpcomingTeaserSection'
 import { useLatestRelease } from './hooks/useLatestRelease'
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
         <HubShowcaseSection />
         <ObsStreamSection />
         <PrivacyArchitectureSection />
+        <UpcomingTeaserSection />
         <FinalCtaSection version={version} />
       </main>
       <Footer />

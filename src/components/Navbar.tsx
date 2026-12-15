@@ -49,7 +49,7 @@ export function Navbar({ version }: NavbarProps) {
             aria-label="Halfsec — Inicio"
             className="flex items-center rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
           >
-            <HalfsecLogo className="text-[21px]" />
+            <HalfsecLogo variant="app" />
           </a>
 
           <a

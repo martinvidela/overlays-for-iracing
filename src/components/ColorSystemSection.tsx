@@ -32,7 +32,7 @@ const SIGNAL_STATES: readonly SignalState[] = [
         src: '/images/overlays/delta@2x.png',
         name: 'Delta',
         width: 677,
-        height: 173,
+        height: 172,
       },
     ],
     watchHint:
@@ -48,8 +48,8 @@ const SIGNAL_STATES: readonly SignalState[] = [
       {
         src: '/images/overlays/flags@2x.png',
         name: 'Flags',
-        width: 268,
-        height: 184,
+        width: 265,
+        height: 180,
       },
     ],
     watchHint:
@@ -66,13 +66,13 @@ const SIGNAL_STATES: readonly SignalState[] = [
         src: '/images/overlays/pit@2x.png',
         name: 'Pit',
         width: 497,
-        height: 251,
+        height: 250,
       },
       {
         src: '/images/overlays/fuel@2x.png',
         name: 'Fuel',
         width: 577,
-        height: 305,
+        height: 304,
       },
     ],
     watchHint:
@@ -88,8 +88,8 @@ const SIGNAL_STATES: readonly SignalState[] = [
       {
         src: '/images/overlays/track-map@2x.png',
         name: 'Track Map',
-        width: 630,
-        height: 272,
+        width: 658,
+        height: 274,
       },
     ],
     watchHint:
@@ -106,7 +106,7 @@ const SIGNAL_STATES: readonly SignalState[] = [
         src: '/images/overlays/stint-analyzer@2x.png',
         name: 'Stint Analyzer',
         width: 410,
-        height: 512,
+        height: 510,
       },
     ],
     watchHint:

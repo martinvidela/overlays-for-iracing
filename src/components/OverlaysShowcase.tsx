@@ -1,17 +1,24 @@
 import { useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { MessageSquare, Music2, Tv } from 'lucide-react'
 
 type CategoryId = 'pista' | 'tu-auto' | 'ritmo-nafta' | 'carrera' | 'stream'
+
+interface OverlayVariant {
+  id: string
+  label: string
+  imageSrc: string
+  width: number
+  height: number
+}
 
 interface OverlayItem {
   id: string
   name: string
   description: string
-  imageSrc?: string
-  width?: number
-  height?: number
-  placeholderIcon?: 'chat' | 'music'
+  imageSrc: string
+  width: number
+  height: number
+  variants?: readonly OverlayVariant[]
 }
 
 interface OverlayCategory {
@@ -29,10 +36,10 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         id: 'standings',
         name: 'Standings',
         description:
-          'Soporte multiclase con SOF, iRating, diferencias por sector y paradas.',
+          'Soporte multiclase y por equipos con SOF, iRating, diferencias por sector y paradas.',
         imageSrc: '/images/overlays/standings@2x.png',
-        width: 1223,
-        height: 674,
+        width: 1262,
+        height: 712,
       },
       {
         id: 'relative',
@@ -40,8 +47,8 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         description:
           'Distancia en segundos a los autos cercanos, rezagados e incidentes.',
         imageSrc: '/images/overlays/relative@2x.png',
-        width: 844,
-        height: 398,
+        width: 868,
+        height: 437,
       },
       {
         id: 'radar',
@@ -50,16 +57,16 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Barras laterales de proximidad para correr puerta a puerta sin estorbar.',
         imageSrc: '/images/overlays/radar@2x.png',
         width: 977,
-        height: 257,
+        height: 256,
       },
       {
         id: 'track-map',
         name: 'Track Map',
         description:
-          'Posición en pista sobre 471 circuitos dibujados y sectores con amarilla.',
+          '471 pistas ya dibujadas; las que falten se dibujan solas en tu primera vuelta.',
         imageSrc: '/images/overlays/track-map@2x.png',
-        width: 630,
-        height: 272,
+        width: 658,
+        height: 274,
       },
     ],
   },
@@ -73,8 +80,8 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         description:
           'Arcos de freno, acelerador y embrague con marcha, velocidad y volante.',
         imageSrc: '/images/overlays/pedals@2x.png',
-        width: 365,
-        height: 185,
+        width: 364,
+        height: 184,
       },
       {
         id: 'input-graph',
@@ -82,8 +89,8 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         description:
           'Trazo continuo a 60 Hz de pedales, modulación y activación de ABS.',
         imageSrc: '/images/overlays/input-graph@2x.png',
-        width: 617,
-        height: 185,
+        width: 616,
+        height: 184,
       },
       {
         id: 'car-bar',
@@ -92,7 +99,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Estado de limitador, luces y ABS con ajuste vivo de BB, TC y mapa.',
         imageSrc: '/images/overlays/car-bar@2x.png',
         width: 723,
-        height: 77,
+        height: 76,
       },
       {
         id: 'pit',
@@ -101,7 +108,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Velocidad vs. límite de boxes, distancia al cajón y servicio pedido.',
         imageSrc: '/images/overlays/pit@2x.png',
         width: 497,
-        height: 251,
+        height: 250,
       },
     ],
   },
@@ -116,7 +123,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Barra en vivo contra tu mejor vuelta, último registro y tiempo proyectado.',
         imageSrc: '/images/overlays/delta@2x.png',
         width: 677,
-        height: 173,
+        height: 172,
       },
       {
         id: 'fuel',
@@ -125,7 +132,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Aprende consumo por auto y pista ignorando vueltas con amarilla o boxes.',
         imageSrc: '/images/overlays/fuel@2x.png',
         width: 577,
-        height: 305,
+        height: 304,
       },
       {
         id: 'stint-analyzer',
@@ -134,7 +141,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Vuelta a vuelta del stint con promedio, mejor registro e invalidadas.',
         imageSrc: '/images/overlays/stint-analyzer@2x.png',
         width: 410,
-        height: 512,
+        height: 510,
       },
     ],
   },
@@ -149,7 +156,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Tiempo restante, vueltas estimadas, reloj de sesión y barra de avance.',
         imageSrc: '/images/overlays/session@2x.png',
         width: 417,
-        height: 169,
+        height: 168,
       },
       {
         id: 'flags',
@@ -157,8 +164,8 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         description:
           'Banderas de pista en tiempo real con indicador de sector afectado.',
         imageSrc: '/images/overlays/flags@2x.png',
-        width: 268,
-        height: 184,
+        width: 265,
+        height: 180,
       },
       {
         id: 'weather',
@@ -167,7 +174,7 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
           'Temperatura de pista y aire con tendencia, goma acumulada y viento.',
         imageSrc: '/images/overlays/weather@2x.png',
         width: 385,
-        height: 410,
+        height: 409,
       },
     ],
   },
@@ -179,15 +186,58 @@ const OVERLAY_CATEGORIES: readonly OverlayCategory[] = [
         id: 'twitch-chat',
         name: 'Chat de Twitch',
         description:
-          'Leé el chat de tu canal en pista o sumalo como fuente limpia en OBS.',
-        placeholderIcon: 'chat',
+          'Mensajes, suscripciones y menciones de tu canal en formato compacto o ancho.',
+        imageSrc: '/images/overlays/chat@2x.png',
+        width: 800,
+        height: 840,
+        variants: [
+          {
+            id: 'chat',
+            label: 'Compacto',
+            imageSrc: '/images/overlays/chat@2x.png',
+            width: 800,
+            height: 840,
+          },
+          {
+            id: 'chat-wide',
+            label: 'Ancho',
+            imageSrc: '/images/overlays/chat-wide@2x.png',
+            width: 1050,
+            height: 650,
+          },
+        ],
       },
       {
         id: 'music',
         name: 'Music',
         description:
-          'Mostrá el tema y artista en reproducción en Windows para tu stream.',
-        placeholderIcon: 'music',
+          'Canción y progreso actual en Windows con 3 formatos: cápsula, barra o portada.',
+        imageSrc: '/images/overlays/music@2x.png',
+        width: 800,
+        height: 180,
+        variants: [
+          {
+            id: 'music',
+            label: 'Cápsula',
+            imageSrc: '/images/overlays/music@2x.png',
+            width: 800,
+            height: 180,
+          },
+          {
+            id: 'music-strip',
+            label: 'Barra',
+            imageSrc: '/images/overlays/music-strip@2x.png',
+            width: 750,
+            height: 75,
+          },
+          {
+            id: 'music-cover',
+            label: 'Portada',
+            imageSrc: '/images/overlays/music-cover@2x.png',
+            width: 450,
+            height: 620,
+          },
+        ],
       },
     ],
   },
@@ -203,6 +253,10 @@ const GRID_TECH_BACKGROUND = {
 
 export function OverlaysShowcase() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('pista')
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({
+    'twitch-chat': 'chat',
+    music: 'music',
+  })
   const shouldReduceMotion = useReducedMotion()
 
   const currentCategory =
@@ -322,61 +376,93 @@ export function OverlaysShowcase() {
               transition={{ duration: 0.22, ease: EASE_OUT }}
               className={`grid gap-4 ${gridColsClass}`}
             >
-              {currentCategory.items.map((item) => (
-                <article
-                  key={item.id}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] transition-colors duration-150 hover:border-white/[0.14]"
-                >
-                  {/* Dark Technical Preview Surface (#0d0d0e + subtle grid) */}
-                  <div
-                    style={GRID_TECH_BACKGROUND}
-                    className="relative flex h-[235px] items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#0d0d0e] p-5 sm:h-[268px] sm:p-6"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(13,13,14,0.65)_100%)]"
-                    />
+              {currentCategory.items.map((item) => {
+                const activeVariantId = selectedVariants[item.id]
+                const activeVariant = item.variants?.find(
+                  (v) => v.id === activeVariantId,
+                )
+                const displaySrc = activeVariant ? activeVariant.imageSrc : item.imageSrc
+                const displayWidth = activeVariant ? activeVariant.width : item.width
+                const displayHeight = activeVariant ? activeVariant.height : item.height
 
-                    {item.imageSrc ? (
+                return (
+                  <article
+                    key={item.id}
+                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] transition-colors duration-150 hover:border-white/[0.14]"
+                  >
+                    {/* Dark Technical Preview Surface (#0d0d0e + subtle grid) */}
+                    <div
+                      style={GRID_TECH_BACKGROUND}
+                      className="relative flex h-[235px] items-center justify-center overflow-hidden border-b border-white/[0.08] bg-[#0d0d0e] p-5 sm:h-[268px] sm:p-6"
+                    >
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_45%,rgba(13,13,14,0.65)_100%)]"
+                      />
+
                       <img
-                        src={item.imageSrc}
+                        key={displaySrc}
+                        src={displaySrc}
                         alt={`Overlay ${item.name} de Halfsec`}
-                        width={item.width}
-                        height={item.height}
+                        width={displayWidth}
+                        height={displayHeight}
                         loading="lazy"
                         decoding="async"
                         className="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.75)] select-none"
                       />
-                    ) : (
-                      <div className="relative z-10 flex flex-col items-center justify-center rounded-lg border border-dashed border-white/[0.12] bg-[#151516]/90 px-6 py-5 text-center">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-md border border-white/[0.08] bg-[#1e1e1f] text-[#9a9ab0]">
-                          {item.placeholderIcon === 'chat' ? (
-                            <MessageSquare className="h-4 w-4" />
-                          ) : (
-                            <Music2 className="h-4 w-4" />
+                    </div>
+
+                    {/* Overlay Title + Optional Format Switcher + 1-line Value Description */}
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="font-display text-[17px] font-bold tracking-[-0.015em] text-white">
+                            {item.name}
+                          </h3>
+
+                          {item.variants && (
+                            <div
+                              role="group"
+                              aria-label={`Formato de ${item.name}`}
+                              className="inline-flex items-center gap-0.5 rounded-md border border-white/[0.08] bg-[#151516] p-0.5"
+                            >
+                              {item.variants.map((variant) => {
+                                const isVariantSelected =
+                                  (activeVariant?.id ?? item.variants?.[0]?.id) ===
+                                  variant.id
+                                return (
+                                  <button
+                                    key={variant.id}
+                                    type="button"
+                                    onClick={() =>
+                                      setSelectedVariants((prev) => ({
+                                        ...prev,
+                                        [item.id]: variant.id,
+                                      }))
+                                    }
+                                    aria-pressed={isVariantSelected}
+                                    className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                                      isVariantSelected
+                                        ? 'bg-[#268bfc] text-white'
+                                        : 'text-[#9a9ab0] hover:text-white'
+                                    }`}
+                                  >
+                                    {variant.label}
+                                  </button>
+                                )
+                              })}
+                            </div>
                           )}
                         </div>
-                        <span className="mt-3 inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-[#1e1e1f] px-2.5 py-1 text-[12px] font-medium text-white/90">
-                          <Tv className="h-3.5 w-3.5 text-[#4aa3ff]" />
-                          Disponible en el Hub / OBS
-                        </span>
-                      </div>
-                    )}
-                  </div>
 
-                  {/* Overlay Title + 1-line Value Description */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3 className="font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                        {item.name}
-                      </h3>
-                      <p className="mt-1.5 text-[14px] leading-[1.55] text-[#9a9ab0]">
-                        {item.description}
-                      </p>
+                        <p className="mt-1.5 text-[14px] leading-[1.55] text-[#9a9ab0]">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                )
+              })}
             </motion.div>
           </AnimatePresence>
         </div>

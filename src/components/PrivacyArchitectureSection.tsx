@@ -56,11 +56,11 @@ export function PrivacyArchitectureSection() {
                     <KeyRound className="h-4 w-4" />
                   </div>
                   <h3 className="mt-4 font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                    Cuentas simples
+                    Cuenta gratis y simple
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.6] text-[#9a9ab0]">
-                    Supabase con email/contraseña o Google, sin formularios largos ni
-                    suscripciones obligatorias.
+                    Cuenta gratuita mediante Supabase con email/contraseña o Google,
+                    sin formularios largos ni costos ocultos.
                   </p>
                 </div>
               </article>
@@ -72,10 +72,14 @@ export function PrivacyArchitectureSection() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <h3 className="mt-4 font-display text-[17px] font-bold tracking-[-0.015em] text-white">
-                    Actualizaciones firmadas
+                    Firmadas + rollback automático
                   </h3>
                   <p className="mt-1.5 text-[14px] leading-[1.6] text-[#9a9ab0]">
-                    Se descargan automáticamente desde el repo público{' '}
+                    Actualizaciones con firma{' '}
+                    <code className="rounded border border-white/[0.08] bg-[#151516] px-1.5 py-0.5 font-mono text-[12px] text-white/90">
+                      ed25519
+                    </code>{' '}
+                    desde{' '}
                     <a
                       href={GITHUB_REPO_URL}
                       target="_blank"
@@ -84,7 +88,7 @@ export function PrivacyArchitectureSection() {
                     >
                       patricio-ar/overlays-for-iracing
                     </a>
-                    .
+                    : si una falla al arrancar, vuelve sola a la anterior.
                   </p>
                 </div>
               </article>

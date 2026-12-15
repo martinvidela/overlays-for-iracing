@@ -52,7 +52,7 @@ const HUB_TABS: readonly HubTabConfig[] = [
     id: 'standings',
     label: 'Ajustes por overlay',
     shortDescription:
-      'Perfiles automáticos por sesión (Práctica, Qualy, Carrera) y ajustes independientes por auto.',
+      'Perfiles automáticos por sesión (Práctica, Qualy, Carrera), ajustes por auto y soporte para carreras por equipo.',
     darkSrc: '/images/hub/standings-dark.png',
     lightSrc: '/images/hub/standings-light.png',
     darkDimensions: { width: 1800, height: 1127 },
@@ -353,11 +353,16 @@ export function HubShowcaseSection() {
                 </ul>
               </div>
 
-              {/* 3 Visual Styles: Classic, Graphite, Paper */}
+              {/* 3 Visual Styles: Classic, Graphite, Paper + Solid / Acrylic */}
               <div className="mt-7 border-t border-white/[0.08] pt-5">
-                <p className="text-[12px] font-medium tracking-[0.04em] text-[#9a9ab0] uppercase">
-                  3 estilos visuales incluidos
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[12px] font-medium tracking-[0.04em] text-[#9a9ab0] uppercase">
+                    3 estilos visuales incluidos
+                  </p>
+                  <span className="font-mono text-[11px] text-[#9a9ab0]">
+                    Sólido o Acrylic Win 11
+                  </span>
+                </div>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {VISUAL_STYLES.map((style) => (
                     <div
@@ -379,6 +384,14 @@ export function HubShowcaseSection() {
                     </div>
                   ))}
                 </div>
+                <p className="mt-3 text-[12.5px] leading-[1.55] text-[#9a9ab0]">
+                  Cada look permite elegir{' '}
+                  <span className="font-medium text-white">
+                    fondo sólido o vidrio (Acrylic de Windows 11)
+                  </span>{' '}
+                  con opacidad regulable, incluyendo soporte completo para carreras
+                  por equipo.
+                </p>
               </div>
             </div>
 

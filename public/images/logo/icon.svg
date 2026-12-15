@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="cht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1c62c9"/></linearGradient>
-    <radialGradient id="chg" cx=".5" cy="0" r=".85"><stop offset="0" stop-color="#fff" stop-opacity="0.14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <filter id="chf" x="-20%" y="-20%" width="140%" height="140%">
+  <defs><linearGradient id="cft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#1c62c9"/></linearGradient>
+    <radialGradient id="cfg" cx=".5" cy="0" r=".85"><stop offset="0" stop-color="#fff" stop-opacity="0.14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="cff" x="-20%" y="-20%" width="140%" height="140%">
       <feOffset in="SourceAlpha" dy="0.9" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="top"/>
       <feFlood flood-color="#fff" flood-opacity=".9"/><feComposite in2="top" operator="in" result="topL"/>
       <feOffset in="SourceAlpha" dy="-0.9" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="bot"/>
@@ -9,9 +9,9 @@
       <feDropShadow in="SourceGraphic" dx="0" dy="1.4" stdDeviation="0.6" flood-color="#000" flood-opacity=".7" result="sh"/>
       <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="botD"/><feMergeNode in="topL"/></feMerge>
     </filter></defs>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#cht)"/>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#chg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#cft)"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#cfg)"/>
   <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="rgba(255,255,255,.28)"/>
   <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="none" stroke="rgba(0,0,0,.6)"/>
-  <g filter="url(#chf)"><path transform="translate(15.799999999999997 8) scale(6)" fill="#ffffff" d="M3.25 0H5.4V1.856622A3.25 3.25 0 0 1 3.523509 4.802123L2.78512 5.146439A1.1 1.1 0 0 0 2.15 6.143378V8H0V6.143378A3.25 3.25 0 0 1 1.876491 3.197877L2.61488 2.853561A1.1 1.1 0 0 0 3.25 1.856622ZM0 0L2.15 0L2.15 1.219552A1 1 0 0 1 1.572618 2.12586L1.411611 2.200939A4.35 4.35 0 0 0 0 3.252011ZM5.4 8L3.25 8L3.25 6.780448A1 1 0 0 1 3.827382 5.87414L3.988389 5.799061A4.35 4.35 0 0 0 5.4 4.747989Z"/></g>
+  <g filter="url(#cff)"><path transform="scale(1) translate(17 12)" fill="#ffffff" d="M18 0H30V11A15 15 0 0 1 15 26A3 3 0 0 0 12 29V40H0V29A15 15 0 0 1 15 14A3 3 0 0 0 18 11ZM0 0L12 0L12 4.676111A4.434766 4.434766 0 0 1 8.861548 8.917186A21 21 0 0 0 0 14.303062ZM30 40L18 40L18 35.323889A4.434766 4.434766 0 0 1 21.138452 31.082814A21 21 0 0 0 30 25.696938Z"/></g>
 </svg>

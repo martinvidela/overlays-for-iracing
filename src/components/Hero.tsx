@@ -48,17 +48,24 @@ export function Hero({ version }: HeroProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Centered Copy & CTAs */}
         <div className="mx-auto max-w-3xl text-center">
-          {/* Discreet Release Pill */}
+          {/* Discreet Release & Official Tagline Pill */}
           <motion.div {...fadeUp(0)} className="flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#1e1e1f]/90 px-3.5 py-1 text-[12px] font-medium text-[#9a9ab0] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#268bfc]"
-              />
-              <span>
-                Halfsec{' '}
-                <span className="font-mono text-white tabular-nums">{version}</span>{' '}
-                • Nativo para iRacing
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-white/[0.08] bg-[#1e1e1f]/90 px-3.5 py-1 text-[12px] font-medium text-[#9a9ab0] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#268bfc]"
+                />
+                <span>
+                  Halfsec{' '}
+                  <span className="font-mono text-white tabular-nums">{version}</span>
+                </span>
+              </span>
+              <span aria-hidden="true" className="text-white/20">
+                •
+              </span>
+              <span className="text-white/90">
+                Leé la carrera en medio segundo.
               </span>
             </span>
           </motion.div>

@@ -13,13 +13,13 @@ export function Footer() {
     <footer className="border-t border-white/[0.08] bg-[#151516] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          {/* Brand Wordmark using chicane-h.svg (currentColor) + alfsec */}
+          {/* Brand Mark (chicane-h.svg beside Halfsec) */}
           <a
             href="#"
             aria-label="Halfsec — Volver arriba"
             className="inline-flex w-fit items-center rounded-md transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#268bfc]"
           >
-            <HalfsecLogo className="text-[20px]" />
+            <HalfsecLogo variant="mark" />
           </a>
 
           {/* Navigation + GitHub */}
@@ -50,9 +50,9 @@ export function Footer() {
         {/* Discreet Legal Notice */}
         <div className="mt-8 border-t border-white/[0.06] pt-6">
           <p className="max-w-3xl text-[12px] leading-relaxed text-[#9a9ab0]/80">
-            Los pilotos, tiempos y sesiones mostrados en las capturas son datos de
-            ejemplo. Halfsec es un proyecto independiente y no está afiliado
-            oficialmente a iRacing.com Motorsport Simulations.
+            Los pilotos, tiempos, sesiones, mensajes del chat y canciones mostrados en
+            las capturas son datos de ejemplo. Halfsec es un proyecto independiente y
+            no está afiliado oficialmente a iRacing.com Motorsport Simulations.
           </p>
         </div>
       </div>

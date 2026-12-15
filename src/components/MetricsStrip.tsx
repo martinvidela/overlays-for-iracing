@@ -15,7 +15,7 @@ const METRICS = [
   },
   {
     value: '471',
-    label: 'pistas ya dibujadas',
+    label: 'pistas dibujadas · las nuevas en tu 1ª vuelta',
   },
 ] as const
 
