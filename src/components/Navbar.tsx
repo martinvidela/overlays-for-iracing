@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 import {
-  GITHUB_REPO_URL,
   LATEST_RELEASE_URL,
   WINDOWS_DOWNLOAD_URL,
 } from '../hooks/useLatestRelease'
+
+const NAVBAR_GITHUB_URL =
+  'https://github.com/patricio-ar/overlays-for-iracing/releases/tag/v0.2.0'
 import { useLanguage, type Language } from '../i18n'
 import { HalfsecLogo } from './HalfsecLogo'
 
@@ -133,7 +135,7 @@ export function Navbar({ version }: NavbarProps) {
           />
 
           <a
-            href={GITHUB_REPO_URL}
+            href={NAVBAR_GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.nav.githubAria}
@@ -204,7 +206,7 @@ export function Navbar({ version }: NavbarProps) {
 
               <div className="mt-3 flex flex-col gap-2.5 border-t border-white/[0.08] pt-3">
                 <a
-                  href={GITHUB_REPO_URL}
+                  href={NAVBAR_GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#1e1e1f] px-4 text-sm font-medium text-[#9a9ab0] transition-colors hover:text-white"
