@@ -32,7 +32,7 @@ export function MetricsStrip() {
   return (
     <section
       aria-label="Métricas clave de rendimiento"
-      className="border-y border-white/[0.08] bg-[#1e1e1f]/35"
+      className="border-y border-white/[0.06] bg-[#101216]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.dl

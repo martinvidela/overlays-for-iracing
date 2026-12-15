@@ -141,9 +141,15 @@ export function HubShowcaseSection() {
     <section
       id="hub"
       aria-labelledby="hub-heading"
-      className="scroll-mt-20 border-t border-white/[0.08] py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-[#101216] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* Subtle technical dot pattern */}
+      <div
+        aria-hidden="true"
+        className="tech-dots-pattern pointer-events-none absolute inset-0 opacity-[0.035]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-2xl">
           <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
@@ -226,13 +232,23 @@ export function HubShowcaseSection() {
             })}
           </div>
 
-          {/* Hub Screenshot Frame with Real Dark/Light Toggle */}
-          <div
-            id={`hub-panel-${activeTab.id}`}
-            role="tabpanel"
-            aria-labelledby={`hub-tab-${activeTab.id}`}
-            className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.8)]"
-          >
+          {/* Hub Screenshot Frame with Real Dark/Light Toggle + Ambient Glow #2 */}
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[#268bfc]/[0.09] blur-3xl"
+            />
+
+            <div
+              id={`hub-panel-${activeTab.id}`}
+              role="tabpanel"
+              aria-labelledby={`hub-tab-${activeTab.id}`}
+              className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+              />
             {/* Precision Window Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#18181a] px-4 py-2.5">
               <div className="flex items-center gap-2 text-[12.5px]">
@@ -308,6 +324,7 @@ export function HubShowcaseSection() {
                 />
               </AnimatePresence>
             </div>
+            </div>
           </div>
         </div>
 
@@ -317,8 +334,12 @@ export function HubShowcaseSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: EASE_OUT }}
-          className="mt-8 overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f]"
+          className="relative mt-8 overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f]"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+          />
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Copy & 3 Visual Styles */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">

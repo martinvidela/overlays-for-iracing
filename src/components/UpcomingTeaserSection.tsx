@@ -9,7 +9,7 @@ export function UpcomingTeaserSection() {
   return (
     <section
       aria-labelledby="upcoming-heading"
-      className="pb-10 sm:pb-12"
+      className="bg-[#101216] pb-10 sm:pb-12"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div

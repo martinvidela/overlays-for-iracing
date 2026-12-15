@@ -152,7 +152,7 @@ export function ColorSystemSection() {
   return (
     <section
       aria-labelledby="color-system-heading"
-      className="border-t border-white/[0.08] py-16 sm:py-20 lg:py-24"
+      className="border-t border-white/[0.06] bg-[#151516] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div

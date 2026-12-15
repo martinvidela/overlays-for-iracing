@@ -10,9 +10,14 @@ export function PrivacyArchitectureSection() {
   return (
     <section
       aria-labelledby="privacy-heading"
-      className="py-16 sm:py-20"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#101216] pt-16 pb-12 sm:pt-20 sm:pb-14"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div
+        aria-hidden="true"
+        className="tech-dots-pattern pointer-events-none absolute inset-0 opacity-[0.035]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

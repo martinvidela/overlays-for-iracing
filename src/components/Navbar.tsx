@@ -14,8 +14,8 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Overlays', href: '#overlays' },
-  { label: 'Rendimiento', href: '#rendimiento' },
   { label: 'El Hub', href: '#hub' },
+  { label: 'Rendimiento', href: '#rendimiento' },
   { label: 'OBS', href: '#obs' },
 ] as const
 
@@ -97,7 +97,7 @@ export function Navbar({ version }: NavbarProps) {
             className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#268bfc] px-3.5 text-[13.5px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.35)] transition-all duration-150 hover:bg-[#3895ff] active:bg-[#1e7ce8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#268bfc]"
           >
             <Download className="h-3.5 w-3.5 stroke-[2.25]" />
-            <span>Descargar para Windows</span>
+            <span>Descargar gratis</span>
           </a>
         </div>
 
@@ -108,7 +108,7 @@ export function Navbar({ version }: NavbarProps) {
             className="hidden h-9 items-center gap-2 rounded-lg bg-[#268bfc] px-3.5 text-[13px] font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors hover:bg-[#3895ff] sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5 stroke-[2.25]" />
-            <span>Descargar para Windows</span>
+            <span>Descargar gratis</span>
           </a>
 
           <button
@@ -162,7 +162,7 @@ export function Navbar({ version }: NavbarProps) {
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#268bfc] px-4 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors hover:bg-[#3895ff] sm:hidden"
                 >
                   <Download className="h-4 w-4 stroke-[2.25]" />
-                  <span>Descargar para Windows</span>
+                  <span>Descargar gratis</span>
                 </a>
               </div>
             </div>

@@ -31,7 +31,7 @@ export function ObsStreamSection() {
     <section
       id="obs"
       aria-labelledby="obs-heading"
-      className="scroll-mt-20 border-y border-white/[0.08] bg-[#1e1e1f]/25 py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-20 border-t border-white/[0.06] bg-[#151516] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div

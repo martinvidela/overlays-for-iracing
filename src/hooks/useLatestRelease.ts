@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const FALLBACK_VERSION = 'v0.1.9'
+export const FALLBACK_VERSION = 'v0.2.0'
 export const GITHUB_REPO_URL = 'https://github.com/patricio-ar/overlays-for-iracing'
 export const LATEST_RELEASE_URL =
   'https://github.com/patricio-ar/overlays-for-iracing/releases/latest'
@@ -9,7 +9,7 @@ export const WINDOWS_DOWNLOAD_URL =
 
 const RELEASE_API_URL =
   'https://api.github.com/repos/patricio-ar/overlays-for-iracing/releases/latest'
-const CACHE_KEY = 'ofi_latest_release_tag'
+const CACHE_KEY = 'halfsec_latest_release_tag'
 
 function normalizeTag(raw: string): string {
   const trimmed = raw.trim()

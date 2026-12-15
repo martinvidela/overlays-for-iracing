@@ -22,9 +22,15 @@ export function PerformanceSection() {
     <section
       id="rendimiento"
       aria-labelledby="performance-heading"
-      className="scroll-mt-20 border-t border-white/[0.08] py-20 sm:py-24 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-[#101216] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* Subtle technical grid texture */}
+      <div
+        aria-hidden="true"
+        className="tech-grid-pattern pointer-events-none absolute inset-0 opacity-[0.035]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <div className="max-w-2xl">
           <p className="text-[12px] font-medium tracking-[0.08em] text-[#4aa3ff] uppercase">
@@ -49,6 +55,10 @@ export function PerformanceSection() {
             {...cardMotion(0)}
             className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 md:col-span-2 lg:col-span-7"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+            />
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
@@ -123,8 +133,12 @@ export function PerformanceSection() {
           {/* Card 2: 1 ms por cuadro */}
           <motion.article
             {...cardMotion(0.06)}
-            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-5"
+            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-5"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+            />
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <Gauge className="h-4 w-4 text-[#4aa3ff]" />
@@ -162,8 +176,12 @@ export function PerformanceSection() {
           {/* Card 3: Cero consumo en reposo */}
           <motion.article
             {...cardMotion(0.12)}
-            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
+            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+            />
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <PowerOff className="h-4 w-4 text-[#4aa3ff]" />
@@ -193,8 +211,12 @@ export function PerformanceSection() {
           {/* Card 4: Liviana y sin fricción */}
           <motion.article
             {...cardMotion(0.18)}
-            className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
+            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#1e1e1f] p-6 transition-colors duration-150 hover:border-white/[0.14] sm:p-7 lg:col-span-6"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#268bfc]/25 to-transparent"
+            />
             <div>
               <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9ab0]">
                 <Feather className="h-4 w-4 text-[#4aa3ff]" />

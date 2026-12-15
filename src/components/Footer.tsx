@@ -3,14 +3,14 @@ import { HalfsecLogo } from './HalfsecLogo'
 
 const FOOTER_LINKS = [
   { label: 'Overlays', href: '#overlays' },
-  { label: 'Rendimiento', href: '#rendimiento' },
   { label: 'El Hub', href: '#hub' },
+  { label: 'Rendimiento', href: '#rendimiento' },
   { label: 'OBS', href: '#obs' },
 ] as const
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#151516] py-10 sm:py-12">
+    <footer className="border-t border-white/[0.06] bg-[#151516] py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           {/* Brand Mark (chicane-h.svg beside Halfsec) */}

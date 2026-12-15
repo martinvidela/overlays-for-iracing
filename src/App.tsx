@@ -22,9 +22,9 @@ export function App() {
         <Hero version={version} />
         <MetricsStrip />
         <OverlaysShowcase />
+        <HubShowcaseSection />
         <ColorSystemSection />
         <PerformanceSection />
-        <HubShowcaseSection />
         <ObsStreamSection />
         <PrivacyArchitectureSection />
         <UpcomingTeaserSection />
